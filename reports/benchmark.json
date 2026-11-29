@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "source": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "tokenizer": "Qwen/Qwen2-0.5B",
+    "manifest_sha256": "6f68cad7891492f632b221d1d796d6e93e539d100e61ec3f7bd9bf39a4cfc9de",
+    "request": {
+      "schema_version": 1,
+      "source_sha256": [
+        "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212"
+      ],
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+      "rows": 100000,
+      "batch_size": 1024,
+      "horizon": 100,
+      "train_fraction": 0.8
+    },
+    "splits": {
+      "train": {
+        "start_batch": 99,
+        "stop_batch_exclusive": 8141,
+        "rows": 3242720,
+        "positives": 2719270
+      },
+      "valid": {
+        "start_batch": 8241,
+        "stop_batch_exclusive": 10202,
+        "rows": 789590,
+        "positives": 661131
+      }
+    },
+    "tokenizer_revision": "91d2aff3f957f99e4c74c962f2f408dcc88a18d8",
+    "full_stream_int32_sha256": "81aaf1112be5f72c5adc939dbbfe93e9d1f3a2d1331f297e40d250f48aa4f1f1",
+    "full_batches": 10302,
+    "discarded_tail_tokens": 72,
+    "token_count": 10549320,
+    "features": [
+      "count_now",
+      "count_10",
+      "count_100",
+      "count_total",
+      "gap_prev",
+      "gap_mean"
+    ]
+  },
+  "evaluation": {
+    "metric": "sklearn average_precision_score (non-interpolated PR-AUC)",
+    "ap_scope": "All eligible validation observations including cache warmup.",
+    "positive_rate": 0.8373092364391647
+  },
+  "cache_report_sha256": "0fd2cd6fcef2be4f3305fbfde493243ba5625cf23f703af894ea783d4f4bb0db",
+  "cache_protocol": {
+    "initial_gpu_cache": "empty",
+    "initial_host_moments": "tokens seen before validation",
+    "retention": "last observed score, descending; ties use ascending token ID",
+    "frequency_retention": "raw cumulative count for all candidates at the same decision time",
+    "lru_retention": "last requested batch; ties use ascending token ID; no prediction call",
+    "lookahead_batches": 0,
+    "terminal_flush": false,
+    "payload": "two FP32 AdamW moments per row; excludes weights, workspace and transfer overhead",
+    "prediction_timing": "copied from online model scoring on validation batches, separate from simulation"
+  },
+  "cache_budget": {
+    "capacity_rows": 2048,
+    "row_bytes": 7168,
+    "persistent_budget_bytes": 14680064,
+    "warmup_batches": 100,
+    "measured_batches": 1861,
+    "first_measured_batch": 8341,
+    "stop_batch_exclusive": 10202
+  },
+  "models": {
+    "cat106": {
+      "role": "probability",
+      "ap": 0.9853320462578904,
+      "seed": 42,
+      "fit_seconds": 21.382422341000165,
+      "parameters": {
+        "iterations": 128,
+        "depth": 6,
+        "learning_rate": 0.12,
+        "border_count": 64,
+        "loss_function": "Logloss",
+        "random_seed": 42,
+        "thread_count": 10,
+        "task_type": "CPU",
+        "allow_writing_files": false,
+        "used_ram_limit": "5gb",
+        "features": 106,
+        "catboost": "1.2.10"
+      },
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 187.50036919938808,
+        "median_us_per_batch": 188.096,
+        "p95_us_per_batch": 207.272,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "b8e57645829bc52223ad4f8cc55f7db2a204c13c3109ab7815046428d637c92e",
+      "cache": {
+        "requests": 748980,
+        "hits": 435767,
+        "misses": 313213,
+        "cold_misses": 1045,
+        "h2d_rows": 312168,
+        "d2h_rows": 313213,
+        "h2d_bytes": 2237620224,
+        "d2h_bytes": 2245110784,
+        "traffic_bytes": 4482731008,
+        "hit_rate": 0.581813933616385
+      }
+    },
+    "cat6": {
+      "role": "probability",
+      "ap": 0.9853464921624334,
+      "seed": 42,
+      "fit_seconds": 6.779662212999938,
+      "parameters": {
+        "iterations": 128,
+        "depth": 6,
+        "learning_rate": 0.12,
+        "border_count": 64,
+        "loss_function": "Logloss",
+        "random_seed": 42,
+        "thread_count": 10,
+        "task_type": "CPU",
+        "allow_writing_files": false,
+        "used_ram_limit": "5gb",
+        "features": 6,
+        "catboost": "1.2.10"
+      },
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 61.806108108108106,
+        "median_us_per_batch": 61.226,
+        "p95_us_per_batch": 67.518,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "36b4ecb7f628df665d16b8406e9599afc418f3fcf9ce99f0298e89ecc116c7a7",
+      "cache": {
+        "requests": 748980,
+        "hits": 435956,
+        "misses": 313024,
+        "cold_misses": 1045,
+        "h2d_rows": 311979,
+        "d2h_rows": 313024,
+        "h2d_bytes": 2236265472,
+        "d2h_bytes": 2243756032,
+        "traffic_bytes": 4480021504,
+        "hit_rate": 0.582066276803119
+      }
+    },
+    "cat_shape": {
+      "role": "probability",
+      "ap": 0.9853389188475112,
+      "seed": 42,
+      "fit_seconds": 7.838152346999777,
+      "parameters": {
+        "iterations": 128,
+        "depth": 6,
+        "learning_rate": 0.12,
+        "border_count": 64,
+        "loss_function": "Logloss",
+        "random_seed": 42,
+        "thread_count": 10,
+        "task_type": "CPU",
+        "allow_writing_files": false,
+        "used_ram_limit": "5gb",
+        "features": 12,
+        "catboost": "1.2.10"
+      },
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 155.79566088730238,
+        "median_us_per_batch": 155.213,
+        "p95_us_per_batch": 179.079,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "40f6a5200bf6ceef3f6a0eeeead5e4e10b4933e44eb333acccec72443fd87da6",
+      "cache": {
+        "requests": 748980,
+        "hits": 435866,
+        "misses": 313114,
+        "cold_misses": 1045,
+        "h2d_rows": 312069,
+        "d2h_rows": 313114,
+        "h2d_bytes": 2236910592,
+        "d2h_bytes": 2244401152,
+        "traffic_bytes": 4481311744,
+        "hit_rate": 0.5819461133808647
+      }
+    },
+    "freq100": {
+      "role": "ranking",
+      "ap": 0.9677011518542454,
+      "seed": 42,
+      "fit_seconds": 0.0,
+      "parameters": {},
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 1.5602957674655786,
+        "median_us_per_batch": 1.553,
+        "p95_us_per_batch": 1.734,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "ea6f467ba844794a2e7c09f1027e00c9d89ccf9ea5b5a771bab748d4a455afd0",
+      "cache": {
+        "requests": 748980,
+        "hits": 375465,
+        "misses": 373515,
+        "cold_misses": 1045,
+        "h2d_rows": 372470,
+        "d2h_rows": 373515,
+        "h2d_bytes": 2669864960,
+        "d2h_bytes": 2677355520,
+        "traffic_bytes": 5347220480,
+        "hit_rate": 0.5013017704077546
+      }
+    },
+    "frequency": {
+      "role": "ranking",
+      "ap": 0.9838632810612821,
+      "seed": 42,
+      "fit_seconds": 0.0,
+      "parameters": {},
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 3.910254462009179,
+        "median_us_per_batch": 3.887,
+        "p95_us_per_batch": 4.097,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "f220d8d6701480d40a94789f038e3e4fb1f7922220a20ea10e0d9938e7eceb04",
+      "cache": {
+        "requests": 748980,
+        "hits": 429825,
+        "misses": 319155,
+        "cold_misses": 1045,
+        "h2d_rows": 318110,
+        "d2h_rows": 319155,
+        "h2d_bytes": 2280212480,
+        "d2h_bytes": 2287703040,
+        "traffic_bytes": 4567915520,
+        "hit_rate": 0.5738804774493311
+      }
+    },
+    "logistic": {
+      "role": "probability",
+      "ap": 0.9833513680233488,
+      "seed": 42,
+      "fit_seconds": 1.1031560629999149,
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 500
+      },
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 108.55752575216727,
+        "median_us_per_batch": 107.733,
+        "p95_us_per_batch": 112.654,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "65edb534b3317906425b9a00df3ab3cc8a6d3621120e9d222fde3f735d2d7d6a",
+      "cache": {
+        "requests": 748980,
+        "hits": 424337,
+        "misses": 324643,
+        "cold_misses": 1045,
+        "h2d_rows": 323598,
+        "d2h_rows": 324643,
+        "h2d_bytes": 2319550464,
+        "d2h_bytes": 2327041024,
+        "traffic_bytes": 4646591488,
+        "hit_rate": 0.5665531789900932
+      }
+    },
+    "recency": {
+      "role": "ranking",
+      "ap": 0.9330691580595316,
+      "seed": 42,
+      "fit_seconds": 0.0,
+      "parameters": {},
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 11.599228964813868,
+        "median_us_per_batch": 11.221,
+        "p95_us_per_batch": 13.445,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "8970d7bb23a78059b8fbb1c0f97261deeec73218ba32310e36c5a7dc761e0169",
+      "cache": {
+        "requests": 748980,
+        "hits": 239384,
+        "misses": 509596,
+        "cold_misses": 1045,
+        "h2d_rows": 508551,
+        "d2h_rows": 509596,
+        "h2d_bytes": 3645293568,
+        "d2h_bytes": 3652784128,
+        "traffic_bytes": 7298077696,
+        "hit_rate": 0.3196133408101685
+      }
+    },
+    "transformer": {
+      "role": "probability",
+      "ap": 0.9853889750711731,
+      "seed": 42,
+      "fit_seconds": 22.434173462999752,
+      "parameters": {
+        "epochs": 6,
+        "optimizer_batch_size": 2048,
+        "optimizer": "AdamW",
+        "weight_decay": 0.01,
+        "peak_learning_rate": 0.003,
+        "warmup_steps": 100,
+        "width": 32,
+        "heads": 4,
+        "history_patch_size": 10,
+        "encoder_layers": 1,
+        "optimizer_steps": 9504,
+        "epoch_train_bce": [
+          0.2525569390820052,
+          0.24863976075640204,
+          0.2483954442566734,
+          0.24814632854517196,
+          0.24789763686041347,
+          0.2477645888328317
+        ],
+        "train_precision": "bf16 autocast",
+        "inference_precision": "float32",
+        "trainable_parameters": 10689,
+        "device": "NVIDIA GeForce RTX 5070 Ti",
+        "torch": "2.9.1+cu128"
+      },
+      "prediction_timing": {
+        "batches": 1961,
+        "observations": 789590,
+        "warmup_batches": 16,
+        "mean_us_per_batch": 289.90046608873024,
+        "median_us_per_batch": 238.522,
+        "p95_us_per_batch": 511.177,
+        "scope": "One host batch of preassembled raw features through transformation, scoring and host output."
+      },
+      "numpy": "2.5.1",
+      "scikit_learn": "1.9.1",
+      "score_sha256": "47c4077df30d05ad3661cc7696339be0f5a9e79fcbc498c25c1f5b505b60f687",
+      "cache": {
+        "requests": 748980,
+        "hits": 436601,
+        "misses": 312379,
+        "cold_misses": 1045,
+        "h2d_rows": 311334,
+        "d2h_rows": 312379,
+        "h2d_bytes": 2231642112,
+        "d2h_bytes": 2239132672,
+        "traffic_bytes": 4470774784,
+        "hit_rate": 0.5829274479959411
+      }
+    },
+    "lru": {
+      "role": "cache_only",
+      "ap": null,
+      "prediction_timing": null,
+      "cache": {
+        "requests": 748980,
+        "hits": 423990,
+        "misses": 324990,
+        "cold_misses": 1045,
+        "h2d_rows": 323945,
+        "d2h_rows": 324990,
+        "h2d_bytes": 2322037760,
+        "d2h_bytes": 2329528320,
+        "traffic_bytes": 4651566080,
+        "hit_rate": 0.5660898822398462
+      }
+    }
+  },
+  "shape_comparison": {
+    "reference": "cat6",
+    "candidate": "cat_shape",
+    "block_count": 8,
+    "scope": "Adjacent chronological groups after cache warmup; cache state continues across boundaries. Neighboring targets can overlap. The blocks describe temporal variation.",
+    "blocks_with_higher_ap": 3,
+    "blocks_with_lower_traffic": 3,
+    "blocks": [
+      {
+        "first_batch": 8341,
+        "stop_batch_exclusive": 8597,
+        "observations": 103726,
+        "positives": 86627,
+        "cat6_ap": 0.9853034724938398,
+        "cat_shape_ap": 0.9853070859646393,
+        "ap_delta": 3.61347079957941e-06,
+        "cat6_traffic_bytes": 620118016,
+        "cat_shape_traffic_bytes": 619831296,
+        "traffic_delta_bytes": -286720
+      },
+      {
+        "first_batch": 8597,
+        "stop_batch_exclusive": 8853,
+        "observations": 104353,
+        "positives": 87452,
+        "cat6_ap": 0.9851333266151755,
+        "cat_shape_ap": 0.9851058046725296,
+        "ap_delta": -2.7521942645880593e-05,
+        "cat6_traffic_bytes": 623680512,
+        "cat_shape_traffic_bytes": 624899072,
+        "traffic_delta_bytes": 1218560
+      },
+      {
+        "first_batch": 8853,
+        "stop_batch_exclusive": 9109,
+        "observations": 102096,
+        "positives": 85212,
+        "cat6_ap": 0.9847608566876094,
+        "cat_shape_ap": 0.9847490565318163,
+        "ap_delta": -1.1800155793051381e-05,
+        "cat6_traffic_bytes": 619931648,
+        "cat_shape_traffic_bytes": 620060672,
+        "traffic_delta_bytes": 129024
+      },
+      {
+        "first_batch": 9109,
+        "stop_batch_exclusive": 9365,
+        "observations": 105649,
+        "positives": 88263,
+        "cat6_ap": 0.9853311633905606,
+        "cat_shape_ap": 0.9853313734893347,
+        "ap_delta": 2.1009877415600897e-07,
+        "cat6_traffic_bytes": 628676608,
+        "cat_shape_traffic_bytes": 628576256,
+        "traffic_delta_bytes": -100352
+      },
+      {
+        "first_batch": 9365,
+        "stop_batch_exclusive": 9621,
+        "observations": 101535,
+        "positives": 85600,
+        "cat6_ap": 0.9857861762767391,
+        "cat_shape_ap": 0.9857649906801064,
+        "ap_delta": -2.118559663277786e-05,
+        "cat6_traffic_bytes": 607545344,
+        "cat_shape_traffic_bytes": 607889408,
+        "traffic_delta_bytes": 344064
+      },
+      {
+        "first_batch": 9621,
+        "stop_batch_exclusive": 9877,
+        "observations": 102237,
+        "positives": 85638,
+        "cat6_ap": 0.9853035535043733,
+        "cat_shape_ap": 0.9853000478929144,
+        "ap_delta": -3.5056114588982723e-06,
+        "cat6_traffic_bytes": 612613120,
+        "cat_shape_traffic_bytes": 612211712,
+        "traffic_delta_bytes": -401408
+      },
+      {
+        "first_batch": 9877,
+        "stop_batch_exclusive": 10133,
+        "observations": 102045,
+        "positives": 85794,
+        "cat6_ap": 0.9859053731824547,
+        "cat_shape_ap": 0.9859023421677706,
+        "ap_delta": -3.031014684129474e-06,
+        "cat6_traffic_bytes": 603839488,
+        "cat_shape_traffic_bytes": 603954176,
+        "traffic_delta_bytes": 114688
+      },
+      {
+        "first_batch": 10133,
+        "stop_batch_exclusive": 10202,
+        "observations": 27339,
+        "positives": 22665,
+        "cat6_ap": 0.9849070500369996,
+        "cat_shape_ap": 0.9849342161964234,
+        "ap_delta": 2.716615942377487e-05,
+        "cat6_traffic_bytes": 163616768,
+        "cat_shape_traffic_bytes": 163889152,
+        "traffic_delta_bytes": 272384
+      }
+    ]
+  }
+}

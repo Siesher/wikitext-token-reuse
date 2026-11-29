@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wikitext-token-reuse"
+version = "0.1.0"
+description = "Predict token reuse on WikiText-103 and evaluate optimizer-state cache policies."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "catboost>=1.2.8,<2",
+    "filelock>=3.15",
+    "joblib>=1.4",
+    "numpy>=1.26,<3",
+    "pyarrow>=18,<30",
+    "scikit-learn>=1.5,<2",
+    "threadpoolctl>=3.5",
+    "tokenizers>=0.21,<1",
+]
+
+[project.optional-dependencies]
+encoder = ["torch==2.9.1"]
+notebook = ["jupyterlab>=4,<5", "matplotlib>=3.8", "pandas>=2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "mypy>=1.15,<3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/token_reuse"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
