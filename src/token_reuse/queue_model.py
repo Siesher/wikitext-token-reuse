@@ -47,10 +47,19 @@ class CandidateSet:
             Candidate features and binary labels in chronological decision order. Each
             positive has its first future touch in [step+depth+1, step+depth+horizon].
         """
+        features, lag, _ = self.timing_rows(trace)
+        return features, (lag <= self.horizon).astype(np.uint8)
+
+    def timing_rows(self, trace: _Trace) -> tuple[Array, Array, Array]:
+        """Return features, truncated residual delays and chronological decision group sizes.
+
+        Delays start at one on the first batch after the queue. A delay of
+        horizon+1 denotes no return during the fully observed target window.
+        """
         if self.stop > len(trace.rows):
             raise ValueError("The requested target period extends beyond the available trace")
         if not self._examples:
-            return np.empty((0, 0), dtype=np.float32), np.empty(0, dtype=np.uint8)
+            return np.empty((0, 0), dtype=np.float32), np.empty(0, dtype=np.int64), np.empty(0, dtype=np.int64)
         following = np.full(len(trace.prior), self.stop, dtype=np.int64)
         cursor = self._examples[-1][0] + self.depth + self.horizon
         batches = []
@@ -63,9 +72,10 @@ class CandidateSet:
             gap = following[ids] - step
             if np.any(gap <= self.depth):
                 raise ValueError("Teacher yielded a candidate already present in the visible queue")
-            batches.append((gap <= self.depth + self.horizon).astype(np.uint8))
+            batches.append(np.minimum(gap - self.depth, self.horizon + 1))
         features = np.concatenate([x for _, _, x in self._examples])
-        return features, np.concatenate(batches[::-1])
+        groups = np.array([len(ids) for _, ids, _ in self._examples], dtype=np.int64)
+        return features, np.concatenate(batches[::-1]), groups
 
     def summary(self, labels: Array) -> Record:
         """Describe the positive rate, risk set, and rows purged at the right boundary."""

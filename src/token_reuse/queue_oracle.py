@@ -11,12 +11,15 @@ from token_reuse.queue_replay import replay
 TAIL_BATCHES = 16
 
 
-def _tail_scores(trace: _Trace, step: int, depth: int, ids: Array, scratch: Array) -> Array:
-    """Give the largest score to the earliest return in the 16 batches after the loader queue."""
+def _tail_scores(
+    trace: _Trace, step: int, depth: int, ids: Array, scratch: Array, *, return_flag_only: bool = False
+) -> Array:
+    """Rank residual returns by their observed timing or by their binary presence."""
     scratch[ids] = 0
     for offset in range(TAIL_BATCHES, 0, -1):
         scratch[trace.rows[step + depth + offset].ids] = TAIL_BATCHES - offset + 1
-    return scratch[ids]
+    scores = scratch[ids]
+    return (scores > 0).astype(np.uint8) if return_flag_only else scores
 
 
 def band_oracle(
@@ -28,6 +31,7 @@ def band_oracle(
     capacity: int,
     rule: Record,
     warmup: int = 100,
+    return_flag_only: bool = False,
 ) -> Record:
     """Replay a diagnostic policy with extra next-use information only inside the original band.
 
@@ -39,6 +43,7 @@ def band_oracle(
         capacity: Maximum retained rows.
         rule: Frozen matched control parameters (half-life, prior weight and article gate).
         warmup: Number of episode batches excluded from transfer metrics.
+        return_flag_only: Rank all candidates that return within the residual window equally.
 
     Returns:
         Simulated hits and traffic counts. Equal next-use scores retain the control order.
@@ -52,7 +57,7 @@ def band_oracle(
 
     def observe(step: int, ids: Array, _: Array) -> None:
         nonlocal scores
-        scores = _tail_scores(trace, step, depth, ids, scratch)
+        scores = _tail_scores(trace, step, depth, ids, scratch, return_flag_only=return_flag_only)
 
     measured = replay(
         trace,

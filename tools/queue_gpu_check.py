@@ -22,7 +22,7 @@ from token_reuse.article_gate import _prepare, _Trace
 from token_reuse.cache import Array, Record
 from token_reuse.data import file_sha
 from token_reuse.queue_model import QueueScorer
-from token_reuse.queue_replay import retention_steps
+from token_reuse.queue_replay import Scorer, retention_steps
 
 STARTS = (2000, 3500)
 BATCH_SIZE = 1024
@@ -56,16 +56,18 @@ class LivePolicy:
         raise ValueError("The trainer returned before the end of the policy episode")
 
 
-def _inputs(folder: Path) -> tuple[Array, _Trace, dict[str, str]]:
+def _inputs(
+    folder: Path, starts: tuple[int, ...] = STARTS, checkpoints: tuple[str, ...] = ("depth4.cbm",)
+) -> tuple[Array, _Trace, dict[str, str]]:
     """Prepare history on the held-out shard and load the frozen first-shard priors."""
-    names = ("fresh_tokens.npy", "fresh_boundaries.npy", "prior.npy", "common.npy", "frozen.json", "depth4.cbm")
+    names = ("fresh_tokens.npy", "fresh_boundaries.npy", "prior.npy", "common.npy", "frozen.json", *checkpoints)
     hashes = {name: file_sha(folder / name) for name in names}
     stream = np.load(folder / names[0], mmap_mode="r", allow_pickle=False)
     if stream.ndim == 2 and stream.shape[1] == BATCH_SIZE:
         stream = stream.reshape(-1)
     if stream.ndim != 1 or stream.dtype.kind not in "iu":
         raise ValueError("Expected a flat integer token stream or 1024-token batches")
-    stop = max(STARTS) + STEPS + max(EVAL, QUEUE)
+    stop = max(starts) + STEPS + max(EVAL, QUEUE)
     if stream.size < stop * BATCH_SIZE:
         raise ValueError("The held-out shard must include all fixed episodes, labels and visible queues")
     boundaries = np.load(folder / names[1], allow_pickle=False)
@@ -76,7 +78,7 @@ def _inputs(folder: Path) -> tuple[Array, _Trace, dict[str, str]]:
     if not boundaries.size or boundaries[0] != 0:
         boundaries = np.r_[0, boundaries]
     # A positive dummy prefix only allocates the arrays. Replace both priors below.
-    trace = _prepare(stream, boundaries, BATCH_SIZE, 1, set(STARTS), stop)
+    trace = _prepare(stream, boundaries, BATCH_SIZE, 1, set(starts), stop)
     for name, target in (("prior.npy", trace.prior), ("common.npy", trace.common)):
         values = np.load(folder / name, allow_pickle=False)
         if values.ndim != 1 or not values.size or not np.all(np.isfinite(values)):
@@ -87,7 +89,7 @@ def _inputs(folder: Path) -> tuple[Array, _Trace, dict[str, str]]:
     return stream[: stop * BATCH_SIZE].reshape(stop, BATCH_SIZE), trace, hashes
 
 
-def _run(trace: _Trace, batches: Array, start: int, rule: Record, alpha: float, scorer: QueueScorer) -> Record:
+def _run(trace: _Trace, batches: Array, start: int, rule: Record, alpha: float, scorer: Scorer | None) -> Record:
     """Measure one seeded training episode and verify GPU hits against the live controller."""
     stop = start + STEPS
     device = torch.device("cuda", 0)
@@ -135,45 +137,22 @@ def _run(trace: _Trace, batches: Array, start: int, rule: Record, alpha: float, 
     return row
 
 
-def benchmark(artifacts: Path) -> Record:
-    """Run the registered AB/BA pair and capture evidence for transfer and numerical equality."""
+def _setup_cuda() -> None:
+    """Use deterministic kernels and check compatibility before comparison."""
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cuda.matmul.allow_tf32 = False
     if not torch.cuda.is_available() or not hasattr(torch.optim, "Muon"):
         raise RuntimeError("Requires CUDA and torch.optim.Muon")
+
+
+def _metadata(inputs: dict[str, str], rule: Record) -> Record:
+    """Describe the common hardware, reference trainer, and scope of the measured steps."""
     sources = {
         Path(module.__file__ or "").name: file_sha(Path(module.__file__ or ""))
         for module in (trainer, reference_model, row_cache)
     }
-    batches, trace, inputs = _inputs(artifacts)
-    frozen = json.loads((artifacts / "frozen.json").read_text(encoding="utf-8"))[str(QUEUE)]
-    rule = frozen["rule"]
-    if set(rule) != {"half_life", "prior_weight", "article_gate"}:
-        raise ValueError("Unexpected keys in the frozen fallback rule")
-    alpha = float(frozen["alpha"])
-    if not 0 <= alpha <= 1:
-        raise ValueError("Invalid frozen blending coefficient")
-    model = CatBoostClassifier()
-    model.load_model(str(artifacts / "depth4.cbm"))
-    scorer = QueueScorer(model)
-    alternative = "hybrid" if alpha else "diagnostic_alpha1"
-    policies = {"control": 0.0, alternative: alpha if alpha else 1.0}
-    pairs = []
-    for index, start in enumerate(STARTS):
-        order = list(policies)
-        if index % 2:
-            order.reverse()
-        arms = {}
-        for name in order:
-            LOG.info("Running %s at batch %d", name, start)
-            arms[name] = _run(trace, batches, start, rule, policies[name], scorer)
-        left, right = arms["control"], arms[alternative]
-        matches = {k: left[k] == right[k] for k in ("train_nll", "eval_nll", "state_sha256")}
-        if not all(matches.values()):
-            raise AssertionError(f"Numerical trajectories differ at batch {start}: {matches}")
-        pairs.append({"start": start, "order": order, "exact_equal": matches, "arms": arms})
     return {
         "hardware": {
             "torch": str(torch.__version__),
@@ -207,15 +186,45 @@ def benchmark(artifacts: Path) -> Record:
         "capacity": CAPACITY,
         "queue_depth": QUEUE,
         "frozen_rule": rule,
-        "frozen_alpha": alpha,
-        "tested_alternative": alternative,
         "timing_scope": "Synchronized full training steps including current batch deduplication and live placement; "
         "future unique IDs and heading positions were prepared on CPU. Excludes artifact preparation, "
         "final cache flush and evaluation. No transfer overlap was introduced.",
         "traffic_scope": "Measured FP32 input weight and two AdamW moments, actual payload copied to/from CUDA. "
         "The hardware optimizer starts each episode from fresh model and optimizer weights.",
-        "pairs": pairs,
     }
+
+
+def benchmark(artifacts: Path) -> Record:
+    """Run the registered AB/BA pair and capture evidence for transfer and numerical equality."""
+    _setup_cuda()
+    batches, trace, inputs = _inputs(artifacts)
+    frozen = json.loads((artifacts / "frozen.json").read_text(encoding="utf-8"))[str(QUEUE)]
+    rule = frozen["rule"]
+    if set(rule) != {"half_life", "prior_weight", "article_gate"}:
+        raise ValueError("Unexpected keys in the frozen fallback rule")
+    alpha = float(frozen["alpha"])
+    if not 0 <= alpha <= 1:
+        raise ValueError("Invalid frozen blending coefficient")
+    model = CatBoostClassifier()
+    model.load_model(str(artifacts / "depth4.cbm"))
+    scorer = QueueScorer(model)
+    alternative = "hybrid" if alpha else "diagnostic_alpha1"
+    policies = {"control": 0.0, alternative: alpha if alpha else 1.0}
+    pairs = []
+    for index, start in enumerate(STARTS):
+        order = list(policies)
+        if index % 2:
+            order.reverse()
+        arms = {}
+        for name in order:
+            LOG.info("Running %s at batch %d", name, start)
+            arms[name] = _run(trace, batches, start, rule, policies[name], scorer)
+        left, right = arms["control"], arms[alternative]
+        matches = {k: left[k] == right[k] for k in ("train_nll", "eval_nll", "state_sha256")}
+        if not all(matches.values()):
+            raise AssertionError(f"Numerical trajectories differ at batch {start}: {matches}")
+        pairs.append({"start": start, "order": order, "exact_equal": matches, "arms": arms})
+    return {**_metadata(inputs, rule), "frozen_alpha": alpha, "tested_alternative": alternative, "pairs": pairs}
 
 
 def main() -> None:
