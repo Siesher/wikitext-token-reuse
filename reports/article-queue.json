@@ -1,0 +1,194 @@
+{
+  "dataset": {
+    "source_nonblank_rows": 130000,
+    "primary_rows": 100000,
+    "batch_size": 1024,
+    "horizon": 100,
+    "full_batches": 13454,
+    "token_count": 13777585,
+    "training_source_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+    "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "primary_stream_sha256": "81aaf1112be5f72c5adc939dbbfe93e9d1f3a2d1331f297e40d250f48aa4f1f1",
+    "combined_stream_sha256": "1f988989183c0c9884347d6fd98203550d6faadad8231cbe0db9b0dd3924e158",
+    "heading_boundaries": 3453,
+    "periods_half_open": {
+      "train": [
+        99,
+        8141
+      ],
+      "primary": [
+        8241,
+        10202
+      ],
+      "continuation": [
+        10303,
+        13354
+      ]
+    }
+  },
+  "study": {
+    "capacity_rows": 2048,
+    "persistent_budget_bytes": 14680064,
+    "row_bytes": 7168,
+    "fit_stop_batch": 6000,
+    "warmup_batches": 100,
+    "fallback": "uniform article gate with multipliers (0, 0)",
+    "queue_payload_bytes_int32": {
+      "0": 0,
+      "1": 4096,
+      "4": 16384,
+      "16": 65536,
+      "100": 409600
+    },
+    "timing_scope": "CPU decision on preindexed IDs; excludes index construction, loader, transfers and GPU",
+    "trace_prepare_cpu_seconds": 0.662114136,
+    "periods": {
+      "primary": {
+        "first_measured_batch": 8341,
+        "stop_batch_exclusive": 10202,
+        "measured_batches": 1861,
+        "next_index_prepare_cpu_seconds": 0.004925264,
+        "depths": {
+          "0": {
+            "requests": 748980,
+            "hits": 482860,
+            "misses": 266120,
+            "cold_misses": 1045,
+            "hit_rate": 0.6446901118854976,
+            "h2d_rows": 265075,
+            "d2h_rows": 266120,
+            "h2d_bytes": 1900057600,
+            "d2h_bytes": 1907548160,
+            "traffic_bytes": 3807605760,
+            "decision_cpu_us_per_batch": 196.01626329930144
+          },
+          "1": {
+            "requests": 748980,
+            "hits": 487482,
+            "misses": 261498,
+            "cold_misses": 1045,
+            "hit_rate": 0.6508611711928223,
+            "h2d_rows": 260453,
+            "d2h_rows": 261498,
+            "h2d_bytes": 1866927104,
+            "d2h_bytes": 1874417664,
+            "traffic_bytes": 3741344768,
+            "decision_cpu_us_per_batch": 211.7445953788286
+          },
+          "4": {
+            "requests": 748980,
+            "hits": 497473,
+            "misses": 251507,
+            "cold_misses": 1045,
+            "hit_rate": 0.6642006462121819,
+            "h2d_rows": 250462,
+            "d2h_rows": 251507,
+            "h2d_bytes": 1795311616,
+            "d2h_bytes": 1802802176,
+            "traffic_bytes": 3598113792,
+            "decision_cpu_us_per_batch": 224.051979043525
+          },
+          "16": {
+            "requests": 748980,
+            "hits": 521672,
+            "misses": 227308,
+            "cold_misses": 1045,
+            "hit_rate": 0.6965099201580817,
+            "h2d_rows": 226263,
+            "d2h_rows": 227308,
+            "h2d_bytes": 1621853184,
+            "d2h_bytes": 1629343744,
+            "traffic_bytes": 3251196928,
+            "decision_cpu_us_per_batch": 235.48650188070928
+          },
+          "100": {
+            "requests": 748980,
+            "hits": 551677,
+            "misses": 197303,
+            "cold_misses": 1045,
+            "hit_rate": 0.7365710699885177,
+            "h2d_rows": 196258,
+            "d2h_rows": 197303,
+            "h2d_bytes": 1406777344,
+            "d2h_bytes": 1414267904,
+            "traffic_bytes": 2821045248,
+            "decision_cpu_us_per_batch": 240.90729822675982
+          }
+        }
+      },
+      "continuation": {
+        "first_measured_batch": 10403,
+        "stop_batch_exclusive": 13354,
+        "measured_batches": 2951,
+        "next_index_prepare_cpu_seconds": 0.007928103,
+        "depths": {
+          "0": {
+            "requests": 1189987,
+            "hits": 769804,
+            "misses": 420183,
+            "cold_misses": 1476,
+            "hit_rate": 0.6469011846347902,
+            "h2d_rows": 418707,
+            "d2h_rows": 420183,
+            "h2d_bytes": 3001291776,
+            "d2h_bytes": 3011871744,
+            "traffic_bytes": 6013163520,
+            "decision_cpu_us_per_batch": 196.84857099288377
+          },
+          "1": {
+            "requests": 1189987,
+            "hits": 777021,
+            "misses": 412966,
+            "cold_misses": 1476,
+            "hit_rate": 0.6529659567709564,
+            "h2d_rows": 411490,
+            "d2h_rows": 412966,
+            "h2d_bytes": 2949560320,
+            "d2h_bytes": 2960140288,
+            "traffic_bytes": 5909700608,
+            "decision_cpu_us_per_batch": 211.83466892578787
+          },
+          "4": {
+            "requests": 1189987,
+            "hits": 792694,
+            "misses": 397293,
+            "cold_misses": 1476,
+            "hit_rate": 0.666136688888198,
+            "h2d_rows": 395817,
+            "d2h_rows": 397293,
+            "h2d_bytes": 2837216256,
+            "d2h_bytes": 2847796224,
+            "traffic_bytes": 5685012480,
+            "decision_cpu_us_per_batch": 219.25004168078618
+          },
+          "16": {
+            "requests": 1189987,
+            "hits": 831461,
+            "misses": 358526,
+            "cold_misses": 1476,
+            "hit_rate": 0.6987143557030455,
+            "h2d_rows": 357050,
+            "d2h_rows": 358526,
+            "h2d_bytes": 2559334400,
+            "d2h_bytes": 2569914368,
+            "traffic_bytes": 5129248768,
+            "decision_cpu_us_per_batch": 230.79229922060318
+          },
+          "100": {
+            "requests": 1189987,
+            "hits": 879074,
+            "misses": 310913,
+            "cold_misses": 1476,
+            "hit_rate": 0.7387257171717002,
+            "h2d_rows": 309437,
+            "d2h_rows": 310913,
+            "h2d_bytes": 2218044416,
+            "d2h_bytes": 2228624384,
+            "traffic_bytes": 4446668800,
+            "decision_cpu_us_per_batch": 235.68103659776347
+          }
+        }
+      }
+    }
+  }
+}
