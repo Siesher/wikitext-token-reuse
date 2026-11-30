@@ -1,0 +1,257 @@
+{
+  "hypothesis": "Including the full deployment band in teacher training improves traffic on new windows.",
+  "teacher": {
+    "depth": 4,
+    "band": 256,
+    "half_life": 4,
+    "prior_weight": 128,
+    "article_gate": true,
+    "capacity": 2048,
+    "start": 3500,
+    "target_stop_exclusive": 6500
+  },
+  "features": [
+    "frozen_batch_prior",
+    "cumulative_batch_incidence",
+    "decayed_batch_activity",
+    "age_batches",
+    "same_article",
+    "common_in_early_documents",
+    "gate_score"
+  ],
+  "training": {
+    "depth": 4,
+    "horizon_after_queue": 16,
+    "stop_batch_exclusive": 6500,
+    "first_labeled_decision": 3507,
+    "last_labeled_decision": 6479,
+    "labeled_decisions": 2973,
+    "candidate_rows": 1155068,
+    "purged_candidate_rows": 6037,
+    "positive_rows": 335411,
+    "positive_fraction": 0.2903820381137734,
+    "config": {
+      "iterations": 128,
+      "depth": 6,
+      "learning_rate": 0.12,
+      "random_seed": 42,
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false
+    },
+    "fit_seconds": 3.230120464000038
+  },
+  "deployment": {
+    "depth": 4,
+    "band": 256,
+    "half_life": 4,
+    "prior_weight": 128,
+    "article_gate": true,
+    "alpha": 1.0,
+    "capacities": [
+      2048,
+      1984,
+      2032
+    ],
+    "warmup_batches": 100
+  },
+  "periods_half_open": {
+    "A": [
+      9000,
+      9400
+    ],
+    "B": [
+      9400,
+      9800
+    ]
+  },
+  "first_shard_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+  "first_shard_80000_row_tokens_sha256": "3eba60a237381db3a24b692e37e1a71d5e0e3b223ad25099747e4a5439c7dd88",
+  "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+  "model_file_sha256": "930be3aa509bf1a441a992581916227efbb0546ec2c36be0d7da7df728b36265",
+  "control_report_sha256": "1464002937bf1d162cbcd440b807a56d5d9fafe77c522ac21bb55189a7088440",
+  "second_shard_input_sha256": {
+    "fresh_tokens.npy": "2a773d2df9320ff8c752f388edc9d5b33f610638d8741bfe41c62d1e15349c66",
+    "fresh_boundaries.npy": "2ff6a24cc391073996387d53d764a1a44b444a81833dbe4229d88dcb9e86e9c8"
+  },
+  "periods": {
+    "A": {
+      "2048": {
+        "requests": 119748,
+        "hits": 80914,
+        "misses": 38834,
+        "cold_misses": 216,
+        "hit_rate": 0.6757023081805124,
+        "h2d_rows": 38618,
+        "d2h_rows": 38834,
+        "h2d_bytes": 276813824,
+        "d2h_bytes": 278362112,
+        "traffic_bytes": 555175936,
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 100,
+        "first_measured_batch": 9100,
+        "stop_batch_exclusive": 9400,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 115634,
+        "scored_candidate_rows": 115634,
+        "decision_cpu_us_per_batch": 464.87673333333333,
+        "predict_us_per_batch": 118.07186,
+        "block_traffic_bytes": [
+          228307968,
+          244400128,
+          82467840
+        ]
+      },
+      "1984": {
+        "requests": 119748,
+        "hits": 80449,
+        "misses": 39299,
+        "cold_misses": 216,
+        "hit_rate": 0.6718191535558005,
+        "h2d_rows": 39083,
+        "d2h_rows": 39299,
+        "h2d_bytes": 280146944,
+        "d2h_bytes": 281695232,
+        "traffic_bytes": 561842176,
+        "capacity_rows": 1984,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14221312,
+        "warmup_batches": 100,
+        "first_measured_batch": 9100,
+        "stop_batch_exclusive": 9400,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 116099,
+        "scored_candidate_rows": 116099,
+        "decision_cpu_us_per_batch": 458.02401,
+        "predict_us_per_batch": 120.88947,
+        "block_traffic_bytes": [
+          230945792,
+          247310336,
+          83586048
+        ]
+      },
+      "2032": {
+        "requests": 119748,
+        "hits": 80797,
+        "misses": 38951,
+        "cold_misses": 216,
+        "hit_rate": 0.6747252563717139,
+        "h2d_rows": 38735,
+        "d2h_rows": 38951,
+        "h2d_bytes": 277652480,
+        "d2h_bytes": 279200768,
+        "traffic_bytes": 556853248,
+        "capacity_rows": 2032,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14565376,
+        "warmup_batches": 100,
+        "first_measured_batch": 9100,
+        "stop_batch_exclusive": 9400,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 115751,
+        "scored_candidate_rows": 115751,
+        "decision_cpu_us_per_batch": 492.08407,
+        "predict_us_per_batch": 130.66379666666666,
+        "block_traffic_bytes": [
+          228996096,
+          245131264,
+          82725888
+        ]
+      }
+    },
+    "B": {
+      "2048": {
+        "requests": 122778,
+        "hits": 82948,
+        "misses": 39830,
+        "cold_misses": 146,
+        "hit_rate": 0.6755933473423578,
+        "h2d_rows": 39684,
+        "d2h_rows": 39830,
+        "h2d_bytes": 284454912,
+        "d2h_bytes": 285501440,
+        "traffic_bytes": 569956352,
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 100,
+        "first_measured_batch": 9500,
+        "stop_batch_exclusive": 9800,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 116630,
+        "scored_candidate_rows": 116630,
+        "decision_cpu_us_per_batch": 478.2398733333333,
+        "predict_us_per_batch": 122.09368,
+        "block_traffic_bytes": [
+          241411072,
+          244486144,
+          84059136
+        ]
+      },
+      "1984": {
+        "requests": 122778,
+        "hits": 82496,
+        "misses": 40282,
+        "cold_misses": 146,
+        "hit_rate": 0.6719119060417991,
+        "h2d_rows": 40136,
+        "d2h_rows": 40282,
+        "h2d_bytes": 287694848,
+        "d2h_bytes": 288741376,
+        "traffic_bytes": 576436224,
+        "capacity_rows": 1984,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14221312,
+        "warmup_batches": 100,
+        "first_measured_batch": 9500,
+        "stop_batch_exclusive": 9800,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 117082,
+        "scored_candidate_rows": 117082,
+        "decision_cpu_us_per_batch": 465.06770666666665,
+        "predict_us_per_batch": 122.82161666666667,
+        "block_traffic_bytes": [
+          244120576,
+          247353344,
+          84962304
+        ]
+      },
+      "2032": {
+        "requests": 122778,
+        "hits": 82850,
+        "misses": 39928,
+        "cold_misses": 146,
+        "hit_rate": 0.6747951587417942,
+        "h2d_rows": 39782,
+        "d2h_rows": 39928,
+        "h2d_bytes": 285157376,
+        "d2h_bytes": 286203904,
+        "traffic_bytes": 571361280,
+        "capacity_rows": 2032,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14565376,
+        "warmup_batches": 100,
+        "first_measured_batch": 9500,
+        "stop_batch_exclusive": 9800,
+        "measured_batches": 300,
+        "band_decisions": 300,
+        "band_candidate_rows": 116728,
+        "scored_candidate_rows": 116728,
+        "decision_cpu_us_per_batch": 482.4276933333333,
+        "predict_us_per_batch": 126.21401666666667,
+        "block_traffic_bytes": [
+          241970176,
+          245145600,
+          84245504
+        ]
+      }
+    }
+  }
+}
