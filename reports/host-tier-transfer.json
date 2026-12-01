@@ -1,0 +1,311 @@
+{
+  "scope": "Replayed host RAM cache of full rows with a four-batch visible queue; SSD bytes are simulated.",
+  "decision_timing": "Frozen original return-within-100 scores from current features; cache decisions access only observed requests and four visible future ID sets. Labels are unused.",
+  "episodes": {
+    "5500": {
+      "episode_half_open": [
+        5500,
+        6500
+      ],
+      "measured_half_open": [
+        5700,
+        6500
+      ],
+      "already_materialized_at_start": 44049,
+      "stronger_control": "frequency-k4096",
+      "control_traffic_bytes": 3934986240,
+      "arms": {
+        "frequency-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 44311,
+          "terminal_materialized_ssd_rows": 45067,
+          "queue_batches": 4,
+          "requests": 327817,
+          "hits": 247381,
+          "hit_rate": 0.7546313949551121,
+          "first_touch_initializations": 757,
+          "read_rows": 79679,
+          "write_rows": 80436,
+          "read_bytes": 1958191104,
+          "write_bytes": 1976795136,
+          "traffic_bytes": 3934986240,
+          "half_traffic_bytes": [
+            1917321216,
+            2017665024
+          ],
+          "p95_batch_traffic_bytes": 6930432
+        },
+        "lfu-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 44311,
+          "terminal_materialized_ssd_rows": 45067,
+          "queue_batches": 4,
+          "requests": 327817,
+          "hits": 247095,
+          "hit_rate": 0.7537589569790463,
+          "first_touch_initializations": 757,
+          "read_rows": 79965,
+          "write_rows": 80722,
+          "read_bytes": 1965219840,
+          "write_bytes": 1983823872,
+          "traffic_bytes": 3949043712,
+          "half_traffic_bytes": [
+            1922039808,
+            2027003904
+          ],
+          "p95_batch_traffic_bytes": 6979584
+        },
+        "cat6-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 44309,
+          "terminal_materialized_ssd_rows": 45063,
+          "queue_batches": 4,
+          "requests": 327817,
+          "hits": 249199,
+          "hit_rate": 0.7601771720197549,
+          "first_touch_initializations": 757,
+          "read_rows": 77861,
+          "write_rows": 78618,
+          "read_bytes": 1913511936,
+          "write_bytes": 1932115968,
+          "traffic_bytes": 3845627904,
+          "half_traffic_bytes": [
+            1870528512,
+            1975099392
+          ],
+          "p95_batch_traffic_bytes": 6832128
+        },
+        "cat6-k4032": {
+          "capacity_rows": 4032,
+          "resident_payload_limit_bytes": 99090432,
+          "peak_resident_rows_measured": 4032,
+          "initial_resident_rows": 4032,
+          "terminal_resident_rows": 4032,
+          "initial_materialized_ssd_rows": 44309,
+          "terminal_materialized_ssd_rows": 45064,
+          "queue_batches": 4,
+          "requests": 327817,
+          "hits": 248557,
+          "hit_rate": 0.7582187622972573,
+          "first_touch_initializations": 757,
+          "read_rows": 78503,
+          "write_rows": 79260,
+          "read_bytes": 1929289728,
+          "write_bytes": 1947893760,
+          "traffic_bytes": 3877183488,
+          "half_traffic_bytes": [
+            1886552064,
+            1990631424
+          ],
+          "p95_batch_traffic_bytes": 6856704
+        },
+        "cat6-k3968": {
+          "capacity_rows": 3968,
+          "resident_payload_limit_bytes": 97517568,
+          "peak_resident_rows_measured": 3968,
+          "initial_resident_rows": 3968,
+          "terminal_resident_rows": 3968,
+          "initial_materialized_ssd_rows": 44310,
+          "terminal_materialized_ssd_rows": 45064,
+          "queue_batches": 4,
+          "requests": 327817,
+          "hits": 247938,
+          "hit_rate": 0.756330513670737,
+          "first_touch_initializations": 757,
+          "read_rows": 79122,
+          "write_rows": 79879,
+          "read_bytes": 1944502272,
+          "write_bytes": 1963106304,
+          "traffic_bytes": 3907608576,
+          "half_traffic_bytes": [
+            1902133248,
+            2005475328
+          ],
+          "p95_batch_traffic_bytes": 6881280
+        }
+      },
+      "cat6_delta_vs_best_control_bytes": {
+        "4096": -89358336,
+        "4032": -57802752,
+        "3968": -27377664
+      }
+    },
+    "7500": {
+      "episode_half_open": [
+        7500,
+        8500
+      ],
+      "measured_half_open": [
+        7700,
+        8500
+      ],
+      "already_materialized_at_start": 45862,
+      "stronger_control": "frequency-k4096",
+      "control_traffic_bytes": 3835895808,
+      "arms": {
+        "frequency-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 46073,
+          "terminal_materialized_ssd_rows": 46639,
+          "queue_batches": 4,
+          "requests": 325908,
+          "hits": 247583,
+          "hit_rate": 0.7596714410201652,
+          "first_touch_initializations": 567,
+          "read_rows": 77758,
+          "write_rows": 78325,
+          "read_bytes": 1910980608,
+          "write_bytes": 1924915200,
+          "traffic_bytes": 3835895808,
+          "half_traffic_bytes": [
+            1895129088,
+            1940766720
+          ],
+          "p95_batch_traffic_bytes": 6979584
+        },
+        "lfu-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 46073,
+          "terminal_materialized_ssd_rows": 46639,
+          "queue_batches": 4,
+          "requests": 325908,
+          "hits": 247257,
+          "hit_rate": 0.758671158731912,
+          "first_touch_initializations": 567,
+          "read_rows": 78084,
+          "write_rows": 78651,
+          "read_bytes": 1918992384,
+          "write_bytes": 1932926976,
+          "traffic_bytes": 3851919360,
+          "half_traffic_bytes": [
+            1905008640,
+            1946910720
+          ],
+          "p95_batch_traffic_bytes": 6979584
+        },
+        "cat6-k4096": {
+          "capacity_rows": 4096,
+          "resident_payload_limit_bytes": 100663296,
+          "peak_resident_rows_measured": 4096,
+          "initial_resident_rows": 4096,
+          "terminal_resident_rows": 4096,
+          "initial_materialized_ssd_rows": 46072,
+          "terminal_materialized_ssd_rows": 46636,
+          "queue_batches": 4,
+          "requests": 325908,
+          "hits": 249265,
+          "hit_rate": 0.7648324066914589,
+          "first_touch_initializations": 567,
+          "read_rows": 76076,
+          "write_rows": 76643,
+          "read_bytes": 1869643776,
+          "write_bytes": 1883578368,
+          "traffic_bytes": 3753222144,
+          "half_traffic_bytes": [
+            1854431232,
+            1898790912
+          ],
+          "p95_batch_traffic_bytes": 6807552
+        },
+        "cat6-k4032": {
+          "capacity_rows": 4032,
+          "resident_payload_limit_bytes": 99090432,
+          "peak_resident_rows_measured": 4032,
+          "initial_resident_rows": 4032,
+          "terminal_resident_rows": 4032,
+          "initial_materialized_ssd_rows": 46072,
+          "terminal_materialized_ssd_rows": 46637,
+          "queue_batches": 4,
+          "requests": 325908,
+          "hits": 248617,
+          "hit_rate": 0.7628441155172625,
+          "first_touch_initializations": 567,
+          "read_rows": 76724,
+          "write_rows": 77291,
+          "read_bytes": 1885569024,
+          "write_bytes": 1899503616,
+          "traffic_bytes": 3785072640,
+          "half_traffic_bytes": [
+            1871241216,
+            1913831424
+          ],
+          "p95_batch_traffic_bytes": 6856704
+        },
+        "cat6-k3968": {
+          "capacity_rows": 3968,
+          "resident_payload_limit_bytes": 97517568,
+          "peak_resident_rows_measured": 3968,
+          "initial_resident_rows": 3968,
+          "terminal_resident_rows": 3968,
+          "initial_materialized_ssd_rows": 46072,
+          "terminal_materialized_ssd_rows": 46637,
+          "queue_batches": 4,
+          "requests": 325908,
+          "hits": 247965,
+          "hit_rate": 0.7608435509407563,
+          "first_touch_initializations": 567,
+          "read_rows": 77376,
+          "write_rows": 77943,
+          "read_bytes": 1901592576,
+          "write_bytes": 1915527168,
+          "traffic_bytes": 3817119744,
+          "half_traffic_bytes": [
+            1886380032,
+            1930739712
+          ],
+          "p95_batch_traffic_bytes": 6881280
+        }
+      },
+      "cat6_delta_vs_best_control_bytes": {
+        "4096": -82673664,
+        "4032": -50823168,
+        "3968": -18776064
+      }
+    }
+  },
+  "queue_batches": 4,
+  "warm_batches": 200,
+  "row_bytes": 24576,
+  "features": [
+    "count_now",
+    "count_10",
+    "count_100",
+    "count_total",
+    "gap_prev",
+    "gap_mean"
+  ],
+  "small_budget_rows": 4032,
+  "saved_resident_bytes": 1572864,
+  "primary_criterion": "At 4032 rows, Cat6's total bytes <= the better of frequency+recency and LFU at 4096 in each measured interval.",
+  "primary_passed_both": true,
+  "input_sha256": {
+    "second_shard_tokens": "2a773d2df9320ff8c752f388edc9d5b33f610638d8741bfe41c62d1e15349c66",
+    "second_parquet": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+    "benchmark_report": "1261006404b62a535c339e40b79710b70abe81309a3415956c08697f20b2f1e6",
+    "timing_report": "1464002937bf1d162cbcd440b807a56d5d9fafe77c522ac21bb55189a7088440",
+    "first_shard_data_manifest": "6f68cad7891492f632b221d1d796d6e93e539d100e61ec3f7bd9bf39a4cfc9de",
+    "verified_original_cat6_scores": "36b4ecb7f628df665d16b8406e9599afc418f3fcf9ce99f0298e89ecc116c7a7",
+    "frozen_cat6": "1a05ed7ceee3c2b2a812719a5904b5b5f018bcdf0d7b1186eff1aaf4459fcd27"
+  },
+  "first_shard_verified_predictions": 789590
+}

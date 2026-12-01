@@ -1,0 +1,923 @@
+{
+  "scope": "Discrete exact zero-update work units; all materialized rows assumed available to the service.",
+  "source": {
+    "arrays_sha256": {
+      "valid_batch.npy": "1e96d4fb7ab9b7cd383679e11d68303bc5e39e7372b53001ccff0bc88ef1d3fb",
+      "valid_token.npy": "03144d7f6e92fdee49e390f469ac66d8e6d535e67ecbb0e3fcf485b78cd8f112",
+      "valid_x.npy": "d9425d85a56ca6daa18b623eff6c87957b6386685859de6a3be8c94b2121f7f0"
+    },
+    "cat6_scores_sha256": "36b4ecb7f628df665d16b8406e9599afc418f3fcf9ce99f0298e89ecc116c7a7",
+    "manifest_sha256": "6f68cad7891492f632b221d1d796d6e93e539d100e61ec3f7bd9bf39a4cfc9de"
+  },
+  "visible_queue_batches": 4,
+  "primary_budget_row_steps_per_batch": 8192,
+  "secondary_budget_row_steps_per_batch": 4096,
+  "primary_criterion": "At least 5% lower sum and p95 of repeat-demand row-steps than the queue+rule on both periods.",
+  "primary_cat6_relative_changes": {
+    "A": {
+      "sum": 0.0044918231286428245,
+      "p95": -0.004006305004597421,
+      "passes": false
+    },
+    "B": {
+      "sum": 0.005695036221309735,
+      "p95": -0.006770680011775054,
+      "passes": false
+    }
+  },
+  "primary_passes_both": false,
+  "first_touch": "Fresh local optimizer. First use at step s requires s-1 initial weight decays; moments stay exactly zero.",
+  "ranking": "Queue by earliest visible batch, largest unpaid debt, ID. Beyond queue, rank by debt / (1+age/16) times last Cat6 probability or 1-exp(-100*cumulative_count/(absolute_batch+1)). Eligibility age < 100 in both arms.",
+  "timing_scope": "Policy CPU time excludes precomputed CatBoost inference, I/O, optimizer math and overlap.",
+  "plans": {
+    "episode_steps": 96,
+    "warmup": 32,
+    "sha256": {
+      "A-none.npz": "0d61493625c1398266af95d29f8dd29815dd68fce1a4aa0ffdc26d596e780806",
+      "A-queue.npz": "1d7f7edc831d4ef731488506216ebee96fc653aae7eee5e2131890da81d3e3b9",
+      "A-rule.npz": "f35dac9db083f757b7fcf153b084ab42f79038415a0557abe82ebf98d45833af",
+      "A-cat6.npz": "a6a9478b439f638d8d806f17de365327bf5da54a8f82ffce8cbab70901452058",
+      "B-none.npz": "aa7de8136fb34a5d5ef2ae965c7f40ed68aca85379988cbdf615ba83ae46f711",
+      "B-queue.npz": "46b2223f7035c66464f874b60fc339cf966a8de6f0c63b11ac12e2184212be78",
+      "B-rule.npz": "063a4371148263e36fd3a0ecefc083bbd99d6cbb95c635c211b0d597da737237",
+      "B-cat6.npz": "2ebe78f42cf55afa80b9178842b8d68e45710c94b95ef20fe14bd7a94cb82376",
+      "tight/A-none.npz": "0d61493625c1398266af95d29f8dd29815dd68fce1a4aa0ffdc26d596e780806",
+      "tight/A-queue.npz": "66a12a433533adbb7d2a82bead078eb45dfd6e0f6f1deebeb1b8057eda765dce",
+      "tight/A-rule.npz": "ddfa51e407e76748c265738a41a6afafebe227812cf27a878a8eacbd964ff3af",
+      "tight/A-cat6.npz": "034ccbcee7d4f8aade798895f0fa751cb34528efc526384d8a3e83de0a1c0aad",
+      "tight/B-none.npz": "aa7de8136fb34a5d5ef2ae965c7f40ed68aca85379988cbdf615ba83ae46f711",
+      "tight/B-queue.npz": "04e82d2873a8c044c1fef383f89bc3b9a9c781f5467a0c7371efbc24619128d4",
+      "tight/B-rule.npz": "b56fc9b966b011dba9390ec825f61c5fab16c3335ade1a889934bcf6092f138d",
+      "tight/B-cat6.npz": "81b994c0891d106566629b6d54fd38760d5879dc8e6ca4a902e7c3234f776c68"
+    },
+    "measured_work_by_budget": {
+      "8192": {
+        "A": {
+          "none": {
+            "repeat_demand_row_steps": {
+              "sum": 192762,
+              "mean": 3011.90625,
+              "p95": 5072,
+              "max": 5288
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0
+          },
+          "queue": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 204064,
+            "background_queue_row_steps_measured": 204064,
+            "background_speculative_row_steps_measured": 0
+          },
+          "rule": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 474708,
+            "background_queue_row_steps_measured": 42767,
+            "background_speculative_row_steps_measured": 431941
+          },
+          "cat6": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 474708,
+            "background_queue_row_steps_measured": 43774,
+            "background_speculative_row_steps_measured": 430934
+          }
+        },
+        "B": {
+          "none": {
+            "repeat_demand_row_steps": {
+              "sum": 176712,
+              "mean": 2761.125,
+              "p95": 4683,
+              "max": 5031
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0
+          },
+          "queue": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 190493,
+            "background_queue_row_steps_measured": 190493,
+            "background_speculative_row_steps_measured": 0
+          },
+          "rule": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 472884,
+            "background_queue_row_steps_measured": 42394,
+            "background_speculative_row_steps_measured": 430490
+          },
+          "cat6": {
+            "repeat_demand_row_steps": {
+              "sum": 0,
+              "mean": 0.0,
+              "p95": 0,
+              "max": 0
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 472884,
+            "background_queue_row_steps_measured": 43416,
+            "background_speculative_row_steps_measured": 429468
+          }
+        }
+      },
+      "2048": {
+        "A": {
+          "none": {
+            "repeat_demand_row_steps": {
+              "sum": 192762,
+              "mean": 3011.90625,
+              "p95": 5072,
+              "max": 5288
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0
+          },
+          "queue": {
+            "repeat_demand_row_steps": {
+              "sum": 65809,
+              "mean": 1028.265625,
+              "p95": 3024,
+              "max": 3240
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 125322,
+            "background_queue_row_steps_measured": 125322,
+            "background_speculative_row_steps_measured": 0
+          },
+          "rule": {
+            "repeat_demand_row_steps": {
+              "sum": 44162,
+              "mean": 690.03125,
+              "p95": 2710,
+              "max": 3091
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 131072,
+            "background_queue_row_steps_measured": 119267,
+            "background_speculative_row_steps_measured": 11805
+          },
+          "cat6": {
+            "repeat_demand_row_steps": {
+              "sum": 44049,
+              "mean": 688.265625,
+              "p95": 2715,
+              "max": 3088
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 351894,
+              "mean": 5498.34375,
+              "p95": 8740,
+              "max": 9975
+            },
+            "background_row_steps_measured": 131072,
+            "background_queue_row_steps_measured": 118888,
+            "background_speculative_row_steps_measured": 12184
+          }
+        },
+        "B": {
+          "none": {
+            "repeat_demand_row_steps": {
+              "sum": 176712,
+              "mean": 2761.125,
+              "p95": 4683,
+              "max": 5031
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0
+          },
+          "queue": {
+            "repeat_demand_row_steps": {
+              "sum": 44124,
+              "mean": 689.4375,
+              "p95": 2635,
+              "max": 2983
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 128050,
+            "background_queue_row_steps_measured": 128050,
+            "background_speculative_row_steps_measured": 0
+          },
+          "rule": {
+            "repeat_demand_row_steps": {
+              "sum": 28392,
+              "mean": 443.625,
+              "p95": 2073,
+              "max": 2539
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 131072,
+            "background_queue_row_steps_measured": 118563,
+            "background_speculative_row_steps_measured": 12509
+          },
+          "cat6": {
+            "repeat_demand_row_steps": {
+              "sum": 27726,
+              "mean": 433.21875,
+              "p95": 2111,
+              "max": 2534
+            },
+            "first_touch_exact_decay_row_steps": {
+              "sum": 339409,
+              "mean": 5303.265625,
+              "p95": 7722,
+              "max": 11782
+            },
+            "background_row_steps_measured": 131072,
+            "background_queue_row_steps_measured": 117075,
+            "background_speculative_row_steps_measured": 13997
+          }
+        }
+      }
+    },
+    "contention_budget_design": "Follow-up after discovering queue saturation on the 96-step episodes at 8192. 2048 was chosen to expose both unmet demand and available speculative service on the same episodes."
+  },
+  "windows": {
+    "A": {
+      "start_batch": 8241,
+      "stop_exclusive": 9041,
+      "budgets": {
+        "8192": {
+          "none": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 9311237,
+              "mean": 13301.767142857143,
+              "p95": 23966,
+              "max": 36418
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 296619,
+              "mean": 423.74142857142857,
+              "p95": 727,
+              "max": 791
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 0,
+            "background_still_unused_at_end_measured_origin": 0,
+            "background_paid_whole_episode": 0,
+            "background_used_whole_episode": 0,
+            "background_still_unused_at_end_whole_episode": 0,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 2.5469299999999997
+          },
+          "queue": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 3762331,
+              "mean": 5374.7585714285715,
+              "p95": 15774,
+              "max": 28226
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 90079,
+              "mean": 128.68428571428572,
+              "p95": 375,
+              "max": 562
+            },
+            "background_row_steps_measured": 5542326,
+            "background_queue_row_steps_measured": 5542326,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 5534134,
+            "background_still_unused_at_end_measured_origin": 8192,
+            "background_paid_whole_episode": 5787420,
+            "background_used_whole_episode": 5779228,
+            "background_still_unused_at_end_whole_episode": 8192,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 79.40041285714285
+          },
+          "rule": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 3285303,
+              "mean": 4693.29,
+              "p95": 15226,
+              "max": 27688
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 77030,
+              "mean": 110.04285714285714,
+              "p95": 361,
+              "max": 532
+            },
+            "background_row_steps_measured": 5734400,
+            "background_queue_row_steps_measured": 4742288,
+            "background_speculative_row_steps_measured": 992112,
+            "background_used_by_future_requests_measured_origin": 5694216,
+            "background_still_unused_at_end_measured_origin": 40184,
+            "background_paid_whole_episode": 6334388,
+            "background_used_whole_episode": 6256256,
+            "background_still_unused_at_end_whole_episode": 78132,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 277.85871428571426
+          },
+          "cat6": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 3300060,
+              "mean": 4714.371428571429,
+              "p95": 15165,
+              "max": 27820
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 77603,
+              "mean": 110.86142857142858,
+              "p95": 362,
+              "max": 527
+            },
+            "background_row_steps_measured": 5734400,
+            "background_queue_row_steps_measured": 4776858,
+            "background_speculative_row_steps_measured": 957542,
+            "background_used_by_future_requests_measured_origin": 5684406,
+            "background_still_unused_at_end_measured_origin": 49994,
+            "background_paid_whole_episode": 6334388,
+            "background_used_whole_episode": 6241499,
+            "background_still_unused_at_end_whole_episode": 92889,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 276.0452714285714
+          }
+        },
+        "4096": {
+          "none": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 9311237,
+              "mean": 13301.767142857143,
+              "p95": 23966,
+              "max": 36418
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 296619,
+              "mean": 423.74142857142857,
+              "p95": 727,
+              "max": 791
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 0,
+            "background_still_unused_at_end_measured_origin": 0,
+            "background_paid_whole_episode": 0,
+            "background_used_whole_episode": 0,
+            "background_still_unused_at_end_whole_episode": 0,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 2.6056257142857144
+          },
+          "queue": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 6436184,
+              "mean": 9194.548571428571,
+              "p95": 19870,
+              "max": 32322
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 173097,
+              "mean": 247.28142857142856,
+              "p95": 518,
+              "max": 687
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2867200,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 2863104,
+            "background_still_unused_at_end_measured_origin": 4096,
+            "background_paid_whole_episode": 3109471,
+            "background_used_whole_episode": 3105375,
+            "background_still_unused_at_end_whole_episode": 4096,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 79.63211
+          },
+          "rule": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 6318133,
+              "mean": 9025.904285714285,
+              "p95": 19870,
+              "max": 32285
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 170112,
+              "mean": 243.01714285714286,
+              "p95": 518,
+              "max": 676
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2846536,
+            "background_speculative_row_steps_measured": 20664,
+            "background_used_by_future_requests_measured_origin": 2863059,
+            "background_still_unused_at_end_measured_origin": 4141,
+            "background_paid_whole_episode": 3233346,
+            "background_used_whole_episode": 3223426,
+            "background_still_unused_at_end_whole_episode": 9920,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 104.17589
+          },
+          "cat6": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 18004,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6410826,
+              "mean": 9158.322857142857,
+              "p95": 16170,
+              "max": 26566
+            },
+            "repeat_requests": 265829,
+            "repeat_demand_row_steps": {
+              "sum": 6319322,
+              "mean": 9027.602857142858,
+              "p95": 19870,
+              "max": 32303
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 170133,
+              "mean": 243.04714285714286,
+              "p95": 518,
+              "max": 687
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2844106,
+            "background_speculative_row_steps_measured": 23094,
+            "background_used_by_future_requests_measured_origin": 2863044,
+            "background_still_unused_at_end_measured_origin": 4156,
+            "background_paid_whole_episode": 3233346,
+            "background_used_whole_episode": 3222237,
+            "background_still_unused_at_end_whole_episode": 11109,
+            "logical_repeat_demand_without_preparation_whole_episode": 9541559,
+            "selection_and_schedule_mean_cpu_us": 100.91235857142857
+          }
+        }
+      }
+    },
+    "B": {
+      "start_batch": 9241,
+      "stop_exclusive": 10041,
+      "budgets": {
+        "8192": {
+          "none": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 8974370,
+              "mean": 12820.528571428571,
+              "p95": 22279,
+              "max": 32530
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 294737,
+              "mean": 421.05285714285714,
+              "p95": 717,
+              "max": 790
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 0,
+            "background_still_unused_at_end_measured_origin": 0,
+            "background_paid_whole_episode": 0,
+            "background_used_whole_episode": 0,
+            "background_still_unused_at_end_whole_episode": 0,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 2.6511628571428574
+          },
+          "queue": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 3494383,
+              "mean": 4991.975714285714,
+              "p95": 14087,
+              "max": 24338
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 81532,
+              "mean": 116.47428571428571,
+              "p95": 341,
+              "max": 454
+            },
+            "background_row_steps_measured": 5468687,
+            "background_queue_row_steps_measured": 5468687,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 5460495,
+            "background_still_unused_at_end_measured_origin": 8192,
+            "background_paid_whole_episode": 5706907,
+            "background_used_whole_episode": 5698715,
+            "background_still_unused_at_end_whole_episode": 8192,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 78.27913142857143
+          },
+          "rule": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 2956961,
+              "mean": 4224.23,
+              "p95": 13588,
+              "max": 24122
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 68669,
+              "mean": 98.09857142857143,
+              "p95": 322,
+              "max": 454
+            },
+            "background_row_steps_measured": 5734400,
+            "background_queue_row_steps_measured": 4694100,
+            "background_speculative_row_steps_measured": 1040300,
+            "background_used_by_future_requests_measured_origin": 5683693,
+            "background_still_unused_at_end_measured_origin": 50707,
+            "background_paid_whole_episode": 6330389,
+            "background_used_whole_episode": 6236137,
+            "background_still_unused_at_end_whole_episode": 94252,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 270.14287
+          },
+          "cat6": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 2973801,
+              "mean": 4248.2871428571425,
+              "p95": 13496,
+              "max": 24029
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 68920,
+              "mean": 98.45714285714286,
+              "p95": 323,
+              "max": 454
+            },
+            "background_row_steps_measured": 5734400,
+            "background_queue_row_steps_measured": 4734830,
+            "background_speculative_row_steps_measured": 999570,
+            "background_used_by_future_requests_measured_origin": 5672102,
+            "background_still_unused_at_end_measured_origin": 62298,
+            "background_paid_whole_episode": 6330389,
+            "background_used_whole_episode": 6219297,
+            "background_still_unused_at_end_whole_episode": 111092,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 263.48727857142853
+          }
+        },
+        "4096": {
+          "none": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 8974370,
+              "mean": 12820.528571428571,
+              "p95": 22279,
+              "max": 32530
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 294737,
+              "mean": 421.05285714285714,
+              "p95": 717,
+              "max": 790
+            },
+            "background_row_steps_measured": 0,
+            "background_queue_row_steps_measured": 0,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 0,
+            "background_still_unused_at_end_measured_origin": 0,
+            "background_paid_whole_episode": 0,
+            "background_used_whole_episode": 0,
+            "background_still_unused_at_end_whole_episode": 0,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 2.60128
+          },
+          "queue": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 6101014,
+              "mean": 8715.734285714285,
+              "p95": 18183,
+              "max": 28434
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 166767,
+              "mean": 238.23857142857142,
+              "p95": 492,
+              "max": 622
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2867200,
+            "background_speculative_row_steps_measured": 0,
+            "background_used_by_future_requests_measured_origin": 2863104,
+            "background_still_unused_at_end_measured_origin": 4096,
+            "background_paid_whole_episode": 3096180,
+            "background_used_whole_episode": 3092084,
+            "background_still_unused_at_end_whole_episode": 4096,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 79.10671142857143
+          },
+          "rule": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 5971578,
+              "mean": 8530.825714285715,
+              "p95": 18147,
+              "max": 28408
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 163099,
+              "mean": 232.99857142857144,
+              "p95": 492,
+              "max": 622
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2835131,
+            "background_speculative_row_steps_measured": 32069,
+            "background_used_by_future_requests_measured_origin": 2863064,
+            "background_still_unused_at_end_measured_origin": 4136,
+            "background_paid_whole_episode": 3233425,
+            "background_used_whole_episode": 3221520,
+            "background_still_unused_at_end_whole_episode": 11905,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 123.34595857142858
+          },
+          "cat6": {
+            "local_optimizer_steps": 800,
+            "warmup_batches": 100,
+            "measured_batches": 700,
+            "first_touch_requests": 17515,
+            "first_touch_exact_decay_row_steps": {
+              "sum": 6275972,
+              "mean": 8965.674285714285,
+              "p95": 16650,
+              "max": 36192
+            },
+            "repeat_requests": 261379,
+            "repeat_demand_row_steps": {
+              "sum": 5972925,
+              "mean": 8532.75,
+              "p95": 18127,
+              "max": 28409
+            },
+            "repeat_demand_grouped_zero_kernel_calls": {
+              "sum": 163275,
+              "mean": 233.25,
+              "p95": 492,
+              "max": 622
+            },
+            "background_row_steps_measured": 2867200,
+            "background_queue_row_steps_measured": 2829033,
+            "background_speculative_row_steps_measured": 38167,
+            "background_used_by_future_requests_measured_origin": 2863059,
+            "background_still_unused_at_end_measured_origin": 4141,
+            "background_paid_whole_episode": 3233425,
+            "background_used_whole_episode": 3220173,
+            "background_still_unused_at_end_whole_episode": 13252,
+            "logical_repeat_demand_without_preparation_whole_episode": 9193098,
+            "selection_and_schedule_mean_cpu_us": 108.93266285714286
+          }
+        }
+      }
+    }
+  }
+}

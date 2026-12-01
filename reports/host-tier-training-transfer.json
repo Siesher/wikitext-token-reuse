@@ -1,0 +1,643 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "device": "nvme0n1p2",
+    "ssd_model": "WDS100T1X0E-00AFY0",
+    "filesystem": "btrfs"
+  },
+  "corpus_content_hash_scope": "NPY file",
+  "corpus_stream_sha256": "2a773d2df9320ff8c752f388edc9d5b33f610638d8741bfe41c62d1e15349c66",
+  "catboost_model_sha256": "1a05ed7ceee3c2b2a812719a5904b5b5f018bcdf0d7b1186eff1aaf4459fcd27",
+  "plan_sha256": {
+    "7500/frequency-k4096.npz": "3b7e939ab93dfe44e23984890766dff50eb45c3962de90d8f32174d027db67eb",
+    "7500/cat6-k3968.npz": "e57fc032ecf339753af64b3b8ce0403a5f96dd2b226704af9ce061ddab1f5af7",
+    "5500/frequency-k4096.npz": "da453dc8238a8f6ef90605828da63d4c7763d33da026e46e7255599daf9c1216",
+    "5500/cat6-k3968.npz": "abde05e243385a9621cc6a8b73a1acbde7cfdf6046bfc1cdf9e35b00c4b9fbd0"
+  },
+  "width": 2048,
+  "body_width": 128,
+  "depth": 1,
+  "contexts_per_batch": 8,
+  "context": 128,
+  "targets_per_batch": 1016,
+  "seed": 42,
+  "row_bytes": 24576,
+  "steps_per_process": 16,
+  "fixture_and_runtime_logical_bytes_written": 513638400,
+  "protocol": "Saturated RAM placement and observable policy statistics are warmed from real prior inputs. Model and input optimizer restart identically at each window. File extents needed before a first write are initialized outside timing. Direct synchronous real SSD I/O. Cat6 inference and placement computed live over preassembled causal features. First four complete optimizer steps excluded from wall time, all sixteen included in byte and digest checks. Fresh subprocess per arm, execution order alternates by window and repeat.",
+  "cases": [
+    {
+      "arm": "frequency-k4096",
+      "segment": 0,
+      "repeat": 0,
+      "first_batch": 5700,
+      "requests": 6287,
+      "reads": 1467,
+      "writes": 1472,
+      "logical_bytes": [
+        36052992,
+        36175872
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 36052992,
+        "write_bytes": 36536320
+      },
+      "state_sha256": {
+        "body_projection": "93c111ef28771969e0b6d620321e706d58ae336f7325e7e9d830075781dcbe00",
+        "muon_and_adam": "b611f4b403bbda2078a4aa868099b011edfce1addb6d809a6d28c5cfc2923a9c",
+        "touched_input_weights_and_moments": "d0795430631515fee23ab7390a040fa8e39457b0cec1854e9213ad8832b670a0"
+      },
+      "train_nll": [
+        12.268333435058594,
+        12.164169311523438,
+        12.012060165405273,
+        11.93276596069336,
+        11.949494361877441,
+        11.692867279052734,
+        11.77983283996582,
+        11.774991035461426,
+        11.531949996948242,
+        11.407955169677734,
+        11.408990859985352,
+        11.238696098327637,
+        10.532686233520508,
+        10.665489196777344,
+        11.218948364257812,
+        11.159238815307617
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 21.017367500007822,
+      "mean_ms": 21.70893233339181,
+      "p95_ms": 25.392353550159896,
+      "step_ms": [
+        862.5928749997911,
+        13.67259499966167,
+        16.037095999308804,
+        19.62775199990574,
+        19.926786999349133,
+        20.110829999794078,
+        23.792605000380718,
+        21.923905000221566,
+        20.10589999918011,
+        19.547634000446124,
+        23.557158000585332,
+        23.822090000066964,
+        18.38697899984254,
+        18.415121000543877,
+        26.12644900000305,
+        24.791730000288226
+      ],
+      "flush_ms": 1.2240329997439403,
+      "mean_live_policy_ms": 0.6510163332222874,
+      "resident_row_bytes": 100663296,
+      "peak_cuda_allocated": 112038400,
+      "peak_process_rss_bytes": 2113163264,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "cat6-k3968",
+      "segment": 0,
+      "repeat": 0,
+      "first_batch": 5700,
+      "requests": 6287,
+      "reads": 1439,
+      "writes": 1444,
+      "logical_bytes": [
+        35364864,
+        35487744
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 35364864,
+        "write_bytes": 35831808
+      },
+      "state_sha256": {
+        "body_projection": "93c111ef28771969e0b6d620321e706d58ae336f7325e7e9d830075781dcbe00",
+        "muon_and_adam": "b611f4b403bbda2078a4aa868099b011edfce1addb6d809a6d28c5cfc2923a9c",
+        "touched_input_weights_and_moments": "d0795430631515fee23ab7390a040fa8e39457b0cec1854e9213ad8832b670a0"
+      },
+      "train_nll": [
+        12.268333435058594,
+        12.164169311523438,
+        12.012060165405273,
+        11.93276596069336,
+        11.949494361877441,
+        11.692867279052734,
+        11.77983283996582,
+        11.774991035461426,
+        11.531949996948242,
+        11.407955169677734,
+        11.408990859985352,
+        11.238696098327637,
+        10.532686233520508,
+        10.665489196777344,
+        11.218948364257812,
+        11.159238815307617
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 21.784070499961672,
+      "mean_ms": 21.78468799994941,
+      "p95_ms": 24.869260100149404,
+      "step_ms": [
+        865.5350360004377,
+        14.13722399956896,
+        16.533613999854424,
+        18.96871699955227,
+        20.212596999954258,
+        22.77696900000592,
+        23.968172000422783,
+        21.231730000181415,
+        20.170789000076184,
+        20.99797499977285,
+        23.60382499955449,
+        23.261868999725266,
+        18.22435400026734,
+        18.66097499987518,
+        25.970589999815274,
+        22.33641099974193
+      ],
+      "flush_ms": 1.0915570001088781,
+      "mean_live_policy_ms": 0.8698144165464328,
+      "resident_row_bytes": 97517568,
+      "peak_cuda_allocated": 112038400,
+      "peak_process_rss_bytes": 2119118848,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "cat6-k3968",
+      "segment": 1,
+      "repeat": 0,
+      "first_batch": 7700,
+      "requests": 6048,
+      "reads": 1206,
+      "writes": 1209,
+      "logical_bytes": [
+        29638656,
+        29712384
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 29638656,
+        "write_bytes": 30007296
+      },
+      "state_sha256": {
+        "body_projection": "a708e1ac269b2e57a029dfc06d38d21227a5306141bd3487991e87fc2f801cec",
+        "muon_and_adam": "6d235434ba220cd9aab6c94844c0dd61bac65d5d0ca5879f538fdb63da0b6fa9",
+        "touched_input_weights_and_moments": "6e0e50dbafa2fb1346ad8bc6221559cb15ce32bf9b2d2bbeb8cc054f7392cc72"
+      },
+      "train_nll": [
+        12.32485580444336,
+        12.125228881835938,
+        11.96516227722168,
+        11.887310028076172,
+        11.717901229858398,
+        11.494291305541992,
+        11.392129898071289,
+        11.498897552490234,
+        11.30407428741455,
+        11.244861602783203,
+        11.47256851196289,
+        11.497732162475586,
+        11.513202667236328,
+        11.077106475830078,
+        11.064047813415527,
+        11.087804794311523
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 18.737894999503624,
+      "mean_ms": 19.288539083239204,
+      "p95_ms": 23.61494330034475,
+      "step_ms": [
+        859.8180349999893,
+        15.015640999990865,
+        16.144758999871556,
+        17.942106999726093,
+        17.66093500009447,
+        15.921243999400758,
+        17.473856999458803,
+        18.53765400028351,
+        19.167163000020082,
+        17.48737300022185,
+        24.779377999948338,
+        22.662224000669084,
+        21.046683999884408,
+        18.649650999577716,
+        18.82613899942953,
+        19.250166999881912
+      ],
+      "flush_ms": 0.9765740005605039,
+      "mean_live_policy_ms": 0.8705111665676668,
+      "resident_row_bytes": 97517568,
+      "peak_cuda_allocated": 110146560,
+      "peak_process_rss_bytes": 2120138752,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "frequency-k4096",
+      "segment": 1,
+      "repeat": 0,
+      "first_batch": 7700,
+      "requests": 6048,
+      "reads": 1189,
+      "writes": 1192,
+      "logical_bytes": [
+        29220864,
+        29294592
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 29220864,
+        "write_bytes": 29622272
+      },
+      "state_sha256": {
+        "body_projection": "a708e1ac269b2e57a029dfc06d38d21227a5306141bd3487991e87fc2f801cec",
+        "muon_and_adam": "6d235434ba220cd9aab6c94844c0dd61bac65d5d0ca5879f538fdb63da0b6fa9",
+        "touched_input_weights_and_moments": "6e0e50dbafa2fb1346ad8bc6221559cb15ce32bf9b2d2bbeb8cc054f7392cc72"
+      },
+      "train_nll": [
+        12.32485580444336,
+        12.125228881835938,
+        11.96516227722168,
+        11.887310028076172,
+        11.717901229858398,
+        11.494291305541992,
+        11.392129898071289,
+        11.498897552490234,
+        11.30407428741455,
+        11.244861602783203,
+        11.47256851196289,
+        11.497732162475586,
+        11.513202667236328,
+        11.077106475830078,
+        11.064047813415527,
+        11.087804794311523
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 19.695933000093646,
+      "mean_ms": 19.916844583349302,
+      "p95_ms": 23.589923600138718,
+      "step_ms": [
+        889.7622899994531,
+        15.44802999978856,
+        16.05355599986069,
+        17.61454600000434,
+        18.35839799969108,
+        15.878381000220543,
+        17.260878999877605,
+        19.569326999771874,
+        18.735298999672523,
+        19.822539000415418,
+        24.974883000140835,
+        22.456775000136986,
+        21.28949600046326,
+        18.917387999863422,
+        21.07534799961286,
+        20.663422000325227
+      ],
+      "flush_ms": 1.108529000703129,
+      "mean_live_policy_ms": 0.6845227499828374,
+      "resident_row_bytes": 100663296,
+      "peak_cuda_allocated": 110146560,
+      "peak_process_rss_bytes": 2115022848,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "cat6-k3968",
+      "segment": 0,
+      "repeat": 1,
+      "first_batch": 5700,
+      "requests": 6287,
+      "reads": 1439,
+      "writes": 1444,
+      "logical_bytes": [
+        35364864,
+        35487744
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 35364864,
+        "write_bytes": 35848192
+      },
+      "state_sha256": {
+        "body_projection": "93c111ef28771969e0b6d620321e706d58ae336f7325e7e9d830075781dcbe00",
+        "muon_and_adam": "b611f4b403bbda2078a4aa868099b011edfce1addb6d809a6d28c5cfc2923a9c",
+        "touched_input_weights_and_moments": "d0795430631515fee23ab7390a040fa8e39457b0cec1854e9213ad8832b670a0"
+      },
+      "train_nll": [
+        12.268333435058594,
+        12.164169311523438,
+        12.012060165405273,
+        11.93276596069336,
+        11.949494361877441,
+        11.692867279052734,
+        11.77983283996582,
+        11.774991035461426,
+        11.531949996948242,
+        11.407955169677734,
+        11.408990859985352,
+        11.238696098327637,
+        10.532686233520508,
+        10.665489196777344,
+        11.218948364257812,
+        11.159238815307617
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 21.540775499943265,
+      "mean_ms": 22.104572583354337,
+      "p95_ms": 25.56424034974043,
+      "step_ms": [
+        880.5941670007087,
+        13.603260000309092,
+        16.061508000348113,
+        18.945447000078275,
+        20.42869399974734,
+        21.047242999884475,
+        25.149176999548217,
+        21.967462999782583,
+        21.114088000103948,
+        20.299734999753127,
+        23.957431999406253,
+        24.451089000649517,
+        18.74213900009636,
+        18.92243500060431,
+        26.071539999975357,
+        23.10383600070054
+      ],
+      "flush_ms": 1.684671000475646,
+      "mean_live_policy_ms": 0.9461255833684845,
+      "resident_row_bytes": 97517568,
+      "peak_cuda_allocated": 112038400,
+      "peak_process_rss_bytes": 2120568832,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "frequency-k4096",
+      "segment": 0,
+      "repeat": 1,
+      "first_batch": 5700,
+      "requests": 6287,
+      "reads": 1467,
+      "writes": 1472,
+      "logical_bytes": [
+        36052992,
+        36175872
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 36052992,
+        "write_bytes": 36536320
+      },
+      "state_sha256": {
+        "body_projection": "93c111ef28771969e0b6d620321e706d58ae336f7325e7e9d830075781dcbe00",
+        "muon_and_adam": "b611f4b403bbda2078a4aa868099b011edfce1addb6d809a6d28c5cfc2923a9c",
+        "touched_input_weights_and_moments": "d0795430631515fee23ab7390a040fa8e39457b0cec1854e9213ad8832b670a0"
+      },
+      "train_nll": [
+        12.268333435058594,
+        12.164169311523438,
+        12.012060165405273,
+        11.93276596069336,
+        11.949494361877441,
+        11.692867279052734,
+        11.77983283996582,
+        11.774991035461426,
+        11.531949996948242,
+        11.407955169677734,
+        11.408990859985352,
+        11.238696098327637,
+        10.532686233520508,
+        10.665489196777344,
+        11.218948364257812,
+        11.159238815307617
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 23.409472499679396,
+      "mean_ms": 23.960671999854338,
+      "p95_ms": 30.51532660001612,
+      "step_ms": [
+        910.6637329996374,
+        15.072866999616963,
+        17.308652999417973,
+        19.80295900011697,
+        21.550057000240486,
+        21.50604399957956,
+        25.603079999200418,
+        22.370099999534432,
+        20.968945999811694,
+        20.36131699969701,
+        27.935103999880084,
+        24.491172999660193,
+        17.950095000742294,
+        24.44884499982436,
+        33.668932000182394,
+        26.67437099989911
+      ],
+      "flush_ms": 1.3168280001991661,
+      "mean_live_policy_ms": 0.6840039166036149,
+      "resident_row_bytes": 100663296,
+      "peak_cuda_allocated": 112038400,
+      "peak_process_rss_bytes": 2111393792,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "frequency-k4096",
+      "segment": 1,
+      "repeat": 1,
+      "first_batch": 7700,
+      "requests": 6048,
+      "reads": 1189,
+      "writes": 1192,
+      "logical_bytes": [
+        29220864,
+        29294592
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 29220864,
+        "write_bytes": 29310976
+      },
+      "state_sha256": {
+        "body_projection": "a708e1ac269b2e57a029dfc06d38d21227a5306141bd3487991e87fc2f801cec",
+        "muon_and_adam": "6d235434ba220cd9aab6c94844c0dd61bac65d5d0ca5879f538fdb63da0b6fa9",
+        "touched_input_weights_and_moments": "6e0e50dbafa2fb1346ad8bc6221559cb15ce32bf9b2d2bbeb8cc054f7392cc72"
+      },
+      "train_nll": [
+        12.32485580444336,
+        12.125228881835938,
+        11.96516227722168,
+        11.887310028076172,
+        11.717901229858398,
+        11.494291305541992,
+        11.392129898071289,
+        11.498897552490234,
+        11.30407428741455,
+        11.244861602783203,
+        11.47256851196289,
+        11.497732162475586,
+        11.513202667236328,
+        11.077106475830078,
+        11.064047813415527,
+        11.087804794311523
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 23.176720500487136,
+      "mean_ms": 22.64622849990398,
+      "p95_ms": 26.030468200042378,
+      "step_ms": [
+        862.6721680002447,
+        16.212300999541185,
+        17.97618999989936,
+        18.78606599984778,
+        23.1120890002785,
+        21.248232999823813,
+        23.448746999747527,
+        21.349723999264825,
+        19.29942199967627,
+        19.20734099985566,
+        24.15816599932441,
+        23.457172000235005,
+        25.607821000448894,
+        21.07763799995155,
+        23.24135200069577,
+        26.547036999545526
+      ],
+      "flush_ms": 0.5957080002190196,
+      "mean_live_policy_ms": 0.6862959999125451,
+      "resident_row_bytes": 100663296,
+      "peak_cuda_allocated": 110146560,
+      "peak_process_rss_bytes": 2111836160,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    },
+    {
+      "arm": "cat6-k3968",
+      "segment": 1,
+      "repeat": 1,
+      "first_batch": 7700,
+      "requests": 6048,
+      "reads": 1206,
+      "writes": 1209,
+      "logical_bytes": [
+        29638656,
+        29712384
+      ],
+      "device_io_bytes_before_validation": {
+        "read_bytes": 29655040,
+        "write_bytes": 29990912
+      },
+      "state_sha256": {
+        "body_projection": "a708e1ac269b2e57a029dfc06d38d21227a5306141bd3487991e87fc2f801cec",
+        "muon_and_adam": "6d235434ba220cd9aab6c94844c0dd61bac65d5d0ca5879f538fdb63da0b6fa9",
+        "touched_input_weights_and_moments": "6e0e50dbafa2fb1346ad8bc6221559cb15ce32bf9b2d2bbeb8cc054f7392cc72"
+      },
+      "train_nll": [
+        12.32485580444336,
+        12.125228881835938,
+        11.96516227722168,
+        11.887310028076172,
+        11.717901229858398,
+        11.494291305541992,
+        11.392129898071289,
+        11.498897552490234,
+        11.30407428741455,
+        11.244861602783203,
+        11.47256851196289,
+        11.497732162475586,
+        11.513202667236328,
+        11.077106475830078,
+        11.064047813415527,
+        11.087804794311523
+      ],
+      "warmup_steps": 4,
+      "measured_steps": 12,
+      "median_ms": 19.75928499996371,
+      "mean_ms": 20.517862916676677,
+      "p95_ms": 25.202107350150982,
+      "step_ms": [
+        887.5160139996296,
+        16.103134999866597,
+        16.62385399959021,
+        18.16304600015428,
+        18.973913999616343,
+        16.869740999936766,
+        18.041930999970646,
+        19.773140999859606,
+        19.37582100072177,
+        18.929120999928273,
+        26.631614000507398,
+        23.67095000045083,
+        24.03251099985937,
+        19.935251999413595,
+        19.745429000067816,
+        20.23492999978771
+      ],
+      "flush_ms": 0.9652449998611701,
+      "mean_live_policy_ms": 0.8885258334885293,
+      "resident_row_bytes": 97517568,
+      "peak_cuda_allocated": 110146560,
+      "peak_process_rss_bytes": 2119790592,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.9.1+cu128"
+    }
+  ],
+  "time_comparison": {
+    "control": "frequency-k4096",
+    "candidate": "cat6-k3968",
+    "windows": [
+      {
+        "segment": 0,
+        "timing": {
+          "frequency-k4096": {
+            "n": 24,
+            "mean_ms": 22.834802166623074,
+            "p95_ms": 27.745994049882935
+          },
+          "cat6-k3968": {
+            "n": 24,
+            "mean_ms": 21.944630291651873,
+            "p95_ms": 25.847378049775216
+          }
+        },
+        "change_pct": {
+          "mean_ms": -3.8983121836384416,
+          "p95_ms": -6.8428472834467735
+        }
+      },
+      {
+        "segment": 1,
+        "timing": {
+          "frequency-k4096": {
+            "n": 24,
+            "mean_ms": 21.28153654162664,
+            "p95_ms": 25.512880300402685
+          },
+          "cat6-k3968": {
+            "n": 24,
+            "mean_ms": 19.903200999957942,
+            "p95_ms": 24.667347949934992
+          }
+        },
+        "change_pct": {
+          "mean_ms": -6.476673049301096,
+          "p95_ms": -3.314139134868077
+        }
+      }
+    ],
+    "both_windows_at_or_below_control": {
+      "mean_ms": true,
+      "p95_ms": true
+    },
+    "both_windows_within_five_percent": {
+      "mean_ms": true,
+      "p95_ms": true
+    },
+    "scope": "Pool post-warmup steps within each window across the two process orders; timing varies by run."
+  }
+}
