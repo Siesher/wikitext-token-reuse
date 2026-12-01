@@ -1,0 +1,354 @@
+{
+  "command": "uv run --locked python tools/evaluate_official_test.py",
+  "protocol": {
+    "model_selection": "14-feature article CatBoost frozen before accessing official test labels.",
+    "history": "Start from an empty test-only history. One row per distinct token after each 1024-token batch.",
+    "target": "At least one reoccurrence in the next 100 complete batches, excluding the current batch.",
+    "ap": "Uninterpolated average precision on all observations with complete input and label windows.",
+    "cache": "Empty GPU cache and no initialized host states at test start. Replay batches 0..98 as warmup using only the history seen so far, then measure exactly the same observations as AP. Two FP32 moments of width 896. No final flush.",
+    "rule": "Cumulative count/(batch+1) ranks examples across time. For retention compare cumulative counts on one clock.",
+    "timing": "Single-thread CPU scoring per preassembled batch including model input transformations, excluding feature construction and simulator replay. The 99 prefix calls prime the predictors.",
+    "errors": "Descriptive threshold 0.5. Highest-scoring false positive and lowest-scoring false negative; the first chronological row wins a tie. Cohorts and two time halves are descriptive and dependent."
+  },
+  "data": {
+    "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/test-00000-of-00001.parquet",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "parquet_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "tokens_int32_sha256": "999e4053bac19f6b028e6615fbb8a9f29c6b6ebc1f91a7da9e5c7f401fb784e7",
+    "rows": 4358,
+    "nonblank_rows": 2891,
+    "tokens": 298938,
+    "full_batches": 291,
+    "discarded_tail_tokens": 954,
+    "article_boundaries": 62,
+    "feature_order": [
+      "count_now",
+      "count_10",
+      "count_100",
+      "count_total",
+      "gap_prev",
+      "gap_mean",
+      "active_batches_total",
+      "batches_since_first_inclusive",
+      "completed_docs_with_token",
+      "completed_doc_fraction_smoothed",
+      "count_in_current_doc",
+      "tokens_seen_in_current_doc",
+      "completed_docs_since_last_seen",
+      "max_count_in_completed_doc"
+    ]
+  },
+  "cohort": {
+    "start": 99,
+    "stop": 191,
+    "midpoint": 145,
+    "observations": 35674,
+    "positives": 30429,
+    "prevalence": 0.852974154846667
+  },
+  "weights": {
+    "article_cbm_sha256": "926475447b65b1f4da4d2b6d623cbb0eec5eafc3c10420db5bfd722e02762179",
+    "article_ensemble_sha256": "097ff3f9355b3fea645d3c232847aa3be16204370d88b9dc6ebe7ffe0fe7bcef",
+    "cat6_cbm_sha256": "1a05ed7ceee3c2b2a812719a5904b5b5f018bcdf0d7b1186eff1aaf4459fcd27",
+    "logistic_joblib_sha256": "8bbfbbc5a8e6f15322294bdc64054cbebf81fcc2478e70476bfc0acdf491be0e"
+  },
+  "models": {
+    "frequency": {
+      "predict_median_us": 2.5294999999999996,
+      "predict_p95_us": 3.366,
+      "cache_2048": {
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 99,
+        "measured_batches": 92,
+        "first_measured_batch": 99,
+        "stop_batch_exclusive": 191,
+        "requests": 35674,
+        "hits": 20252,
+        "misses": 15422,
+        "cold_misses": 4536,
+        "hit_rate": 0.5676963614957672,
+        "h2d_rows": 10886,
+        "d2h_rows": 15422,
+        "h2d_bytes": 78030848,
+        "d2h_bytes": 110544896,
+        "traffic_bytes": 188575744
+      },
+      "ap": 0.9755636625005408,
+      "brier": null
+    },
+    "logistic": {
+      "predict_median_us": 113.48,
+      "predict_p95_us": 118.50595,
+      "cache_2048": {
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 99,
+        "measured_batches": 92,
+        "first_measured_batch": 99,
+        "stop_batch_exclusive": 191,
+        "requests": 35674,
+        "hits": 19502,
+        "misses": 16172,
+        "cold_misses": 4536,
+        "hit_rate": 0.546672646745529,
+        "h2d_rows": 11636,
+        "d2h_rows": 16172,
+        "h2d_bytes": 83406848,
+        "d2h_bytes": 115920896,
+        "traffic_bytes": 199327744
+      },
+      "ap": 0.9667402650454049,
+      "brier": 0.11322644565950121,
+      "false_positives": 4078,
+      "false_negatives": 2697
+    },
+    "cat6": {
+      "predict_median_us": 83.368,
+      "predict_p95_us": 93.6055,
+      "cache_2048": {
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 99,
+        "measured_batches": 92,
+        "first_measured_batch": 99,
+        "stop_batch_exclusive": 191,
+        "requests": 35674,
+        "hits": 20459,
+        "misses": 15215,
+        "cold_misses": 4536,
+        "hit_rate": 0.573498906766833,
+        "h2d_rows": 10679,
+        "d2h_rows": 15215,
+        "h2d_bytes": 76547072,
+        "d2h_bytes": 109061120,
+        "traffic_bytes": 185608192
+      },
+      "ap": 0.9764717689534634,
+      "brier": 0.10148072086121708,
+      "false_positives": 1870,
+      "false_negatives": 3713
+    },
+    "article": {
+      "predict_median_us": 99.564,
+      "predict_p95_us": 136.05185000000006,
+      "cache_2048": {
+        "capacity_rows": 2048,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14680064,
+        "warmup_batches": 99,
+        "measured_batches": 92,
+        "first_measured_batch": 99,
+        "stop_batch_exclusive": 191,
+        "requests": 35674,
+        "hits": 19831,
+        "misses": 15843,
+        "cold_misses": 4536,
+        "hit_rate": 0.5558950496159668,
+        "h2d_rows": 11307,
+        "d2h_rows": 15843,
+        "h2d_bytes": 81048576,
+        "d2h_bytes": 113562624,
+        "traffic_bytes": 194611200
+      },
+      "cache_2016": {
+        "capacity_rows": 2016,
+        "row_bytes": 7168,
+        "persistent_budget_bytes": 14450688,
+        "warmup_batches": 99,
+        "measured_batches": 92,
+        "first_measured_batch": 99,
+        "stop_batch_exclusive": 191,
+        "requests": 35674,
+        "hits": 19713,
+        "misses": 15961,
+        "cold_misses": 4536,
+        "hit_rate": 0.5525873184952627,
+        "h2d_rows": 11425,
+        "d2h_rows": 15961,
+        "h2d_bytes": 81894400,
+        "d2h_bytes": 114408448,
+        "traffic_bytes": 196302848
+      },
+      "ap": 0.9813507618003057,
+      "brier": 0.08748876483657748,
+      "false_positives": 3242,
+      "false_negatives": 1408
+    }
+  },
+  "groups": {
+    "rare_1_10": {
+      "observations": 15891,
+      "positives": 11024,
+      "prevalence": 0.693726008432446,
+      "models": {
+        "frequency": {
+          "ap": 0.8460832624696131,
+          "brier": null
+        },
+        "logistic": {
+          "ap": 0.7723491094624115,
+          "brier": 0.22818592291081924,
+          "false_positives": 3700,
+          "false_negatives": 2695
+        },
+        "cat6": {
+          "ap": 0.8507113182139333,
+          "brier": 0.2059034267270136,
+          "false_positives": 1494,
+          "false_negatives": 3712
+        },
+        "article": {
+          "ap": 0.8771866894909288,
+          "brier": 0.17642381540798616,
+          "false_positives": 2874,
+          "false_negatives": 1404
+        }
+      }
+    },
+    "medium_11_100": {
+      "observations": 13315,
+      "positives": 12943,
+      "prevalence": 0.9720615846789336,
+      "models": {
+        "frequency": {
+          "ap": 0.9865385101688297,
+          "brier": null
+        },
+        "logistic": {
+          "ap": 0.9857122690463554,
+          "brier": 0.03058307938254907,
+          "false_positives": 372,
+          "false_negatives": 2
+        },
+        "cat6": {
+          "ap": 0.9935021882474865,
+          "brier": 0.025705894955922057,
+          "false_positives": 370,
+          "false_negatives": 1
+        },
+        "article": {
+          "ap": 0.9972232533856219,
+          "brier": 0.02347598700555216,
+          "false_positives": 362,
+          "false_negatives": 4
+        }
+      }
+    },
+    "common_over_100": {
+      "observations": 6468,
+      "positives": 6462,
+      "prevalence": 0.9990723562152134,
+      "models": {
+        "frequency": {
+          "ap": 0.9997192613640653,
+          "brier": null
+        },
+        "logistic": {
+          "ap": 0.9997420622698512,
+          "brier": 0.0009158966454200829,
+          "false_positives": 6,
+          "false_negatives": 0
+        },
+        "cat6": {
+          "ap": 0.9999883985407501,
+          "brier": 0.0009180412099540917,
+          "false_positives": 6,
+          "false_negatives": 0
+        },
+        "article": {
+          "ap": 0.9999997366701284,
+          "brier": 0.0007638495907281988,
+          "false_positives": 6,
+          "false_negatives": 0
+        }
+      }
+    },
+    "early": {
+      "observations": 17253,
+      "positives": 14810,
+      "prevalence": 0.8584014374311714,
+      "models": {
+        "frequency": {
+          "ap": 0.9751528394272333,
+          "brier": null
+        },
+        "logistic": {
+          "ap": 0.9665158477123069,
+          "brier": 0.11096357617283535,
+          "false_positives": 2017,
+          "false_negatives": 1123
+        },
+        "cat6": {
+          "ap": 0.9767362829197883,
+          "brier": 0.10274464941061272,
+          "false_positives": 816,
+          "false_negatives": 1944
+        },
+        "article": {
+          "ap": 0.981757405152347,
+          "brier": 0.08597921761758436,
+          "false_positives": 1568,
+          "false_negatives": 632
+        }
+      }
+    },
+    "late": {
+      "observations": 18421,
+      "positives": 15619,
+      "prevalence": 0.8478909939742685,
+      "models": {
+        "frequency": {
+          "ap": 0.9759372219476644,
+          "brier": null
+        },
+        "logistic": {
+          "ap": 0.9669027086703441,
+          "brier": 0.11534583588008894,
+          "false_positives": 2061,
+          "false_negatives": 1574
+        },
+        "cat6": {
+          "ap": 0.9763478062795312,
+          "brier": 0.10029693283327488,
+          "false_positives": 1054,
+          "false_negatives": 1769
+        },
+        "article": {
+          "ap": 0.980915323919346,
+          "brier": 0.0889025978624332,
+          "false_positives": 1674,
+          "false_negatives": 776
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "error": "false_positive",
+      "row": 27424,
+      "target": 0,
+      "probability": 0.9978930127666039,
+      "batch": 171,
+      "token_id": 1697,
+      "piece": " person",
+      "count_now": 1,
+      "count_total": 21
+    },
+    {
+      "error": "false_negative",
+      "row": 35393,
+      "target": 1,
+      "probability": 0.34390109342073494,
+      "batch": 190,
+      "token_id": 2191,
+      "piece": "creen",
+      "count_now": 1,
+      "count_total": 1
+    }
+  ]
+}

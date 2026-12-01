@@ -1,0 +1,397 @@
+{
+  "source": "First 100000 nonempty training rows; previously examined late primary validation; no official test rows.",
+  "code_command": "uv run --locked --extra notebook python tools/explain_final.py",
+  "model_sha256": {
+    "article": "926475447b65b1f4da4d2b6d623cbb0eec5eafc3c10420db5bfd722e02762179",
+    "cat6": "1a05ed7ceee3c2b2a812719a5904b5b5f018bcdf0d7b1186eff1aaf4459fcd27"
+  },
+  "primary_stream_sha256": "81aaf1112be5f72c5adc939dbbfe93e9d1f3a2d1331f297e40d250f48aa4f1f1",
+  "intervals": {
+    "train": [
+      99,
+      8141
+    ],
+    "valid": [
+      8241,
+      10202
+    ]
+  },
+  "shap_protocol": {
+    "n": 2048,
+    "sample": "Uniform over all validation observation rows without replacement",
+    "seed": 42,
+    "implementation": "CatBoost native path-dependent TreeSHAP",
+    "units": "log odds, aggregation by mean absolute contribution",
+    "maximum_additivity_error": {
+      "article": 1.0658141036401503e-14,
+      "cat6": 1.7763568394002505e-14
+    }
+  },
+  "lime_protocol": {
+    "method": "lime.lime_tabular.LimeTabularExplainer 0.2.0.1 with quartile discretization; all input features.",
+    "background": "Uniform sample without replacement from early train only",
+    "seed": 42,
+    "background_n": 65536,
+    "local_fit": 8192,
+    "local_check": 2048,
+    "check_bin_seed": 43,
+    "kernel": "LIME default sqrt(exp(-distance^2/width^2)); Euclidean on bin agreements, width = 0.75 * sqrt(d).",
+    "inputs": "Binary agreement with the anchor's training-quartile bin for each raw feature; missing gaps encoded at -1 for discretization and restored before CatBoost scoring.",
+    "output": "Black-box return probability; signed coefficient for matching the named interval.",
+    "fidelity": "Weighted R2 on LIME fit and on independent sampled bins; held-out weighted RMSE and anchor error in probability units.",
+    "limitations": "Independent marginal perturbations can create impossible count combinations. Surrogate probabilities are unconstrained. Each model uses its own feature space. Neither method identifies causal effects."
+  },
+  "case_rule": "Seed 42, draw one validation FP then one validation FN of article model at probability >=0.5, in batch and token order.",
+  "global_shap": {
+    "article": {
+      "count_now": 0.04154648746119014,
+      "count_10": 0.06695291620059385,
+      "count_100": 0.16202919451203515,
+      "count_total": 0.08477228905001724,
+      "gap_prev": 0.08915426293221348,
+      "gap_mean": 0.8542003325743123,
+      "active_batches_total": 0.08386092584890197,
+      "batches_since_first_inclusive": 0.09322805958700894,
+      "completed_docs_with_token": 0.044487053945009555,
+      "completed_doc_fraction_smoothed": 1.6198262895303526,
+      "count_in_current_doc": 0.425348961712406,
+      "tokens_seen_in_current_doc": 0.17145384685808407,
+      "completed_docs_since_last_seen": 0.0786140360964188,
+      "max_count_in_completed_doc": 0.12727191492413087
+    },
+    "cat6": {
+      "count_now": 0.14000642047706863,
+      "count_10": 0.23099524260629722,
+      "count_100": 0.5067735701752027,
+      "count_total": 0.4668833707950046,
+      "gap_prev": 0.12667771795733176,
+      "gap_mean": 2.1842068631202705
+    }
+  },
+  "cases": [
+    {
+      "kind": "FP",
+      "row": 69495,
+      "batch": 8413,
+      "token": 12656,
+      "token_text": " taste",
+      "observed_next_gap_batches": 181,
+      "target": 0,
+      "inputs": {
+        "count_now": 1.0,
+        "count_10": 2.0,
+        "count_100": 9.0,
+        "count_total": 126.0,
+        "gap_prev": 1.0,
+        "gap_mean": 74.36283111572266,
+        "active_batches_total": 114.0,
+        "batches_since_first_inclusive": 8404.0,
+        "completed_docs_with_token": 94.0,
+        "completed_doc_fraction_smoothed": 0.043249428272247314,
+        "count_in_current_doc": 0.0,
+        "tokens_seen_in_current_doc": 229.0,
+        "completed_docs_since_last_seen": 0.0,
+        "max_count_in_completed_doc": 6.0
+      },
+      "models": {
+        "article": {
+          "probability": 0.6778912415035917,
+          "shap": {
+            "base_log_odds": 4.274532098601656,
+            "contributions": {
+              "count_now": -0.02705135487858734,
+              "count_10": -0.009050554637535464,
+              "count_100": 0.06646125080998458,
+              "count_total": 0.05913717840426303,
+              "gap_prev": 0.08090128720227474,
+              "gap_mean": -0.9043237575995041,
+              "active_batches_total": -0.006208614003958305,
+              "batches_since_first_inclusive": -0.07590826140142787,
+              "completed_docs_with_token": 0.010677333093536134,
+              "completed_doc_fraction_smoothed": -1.9325772543572424,
+              "count_in_current_doc": -0.987932630696478,
+              "tokens_seen_in_current_doc": 0.2440450281597749,
+              "completed_docs_since_last_seen": 0.004187728377125075,
+              "max_count_in_completed_doc": -0.05279186058452554
+            }
+          },
+          "lime": {
+            "reference_probability": 0.9421679940572133,
+            "local_probability": 0.8685553574849293,
+            "contributions": {
+              "count_now": -0.007280831857431601,
+              "count_10": 0.004500976847487048,
+              "count_100": 0.0005329100823321465,
+              "count_total": 0.006622764991700891,
+              "gap_prev": 0.006681492318819769,
+              "gap_mean": -0.07757674734034914,
+              "active_batches_total": -0.008459953738642475,
+              "batches_since_first_inclusive": -0.000924934499192013,
+              "completed_docs_with_token": 0.002045745186892613,
+              "completed_doc_fraction_smoothed": 0.028898564830753794,
+              "count_in_current_doc": -0.08307971874862535,
+              "tokens_seen_in_current_doc": 0.04692328803613909,
+              "completed_docs_since_last_seen": 0.0008666772282708169,
+              "max_count_in_completed_doc": 0.006637130089560406
+            },
+            "conditions": {
+              "count_in_current_doc": "count_in_current_doc <= 1.00",
+              "gap_mean": "gap_mean > 68.92",
+              "tokens_seen_in_current_doc": "tokens_seen_in_current_doc <= 1038.00",
+              "completed_doc_fraction_smoothed": "0.04 < completed_doc_fraction_smoothed <= 0.13",
+              "active_batches_total": "38.00 < active_batches_total <= 167.00",
+              "count_now": "count_now <= 1.00",
+              "gap_prev": "gap_prev <= 1.00",
+              "max_count_in_completed_doc": "max_count_in_completed_doc <= 6.00",
+              "count_total": "52.00 < count_total <= 241.00",
+              "count_10": "1.00 < count_10 <= 2.00",
+              "completed_docs_with_token": "26.00 < completed_docs_with_token <= 108.00",
+              "batches_since_first_inclusive": "batches_since_first_inclusive > 5991.00",
+              "completed_docs_since_last_seen": "completed_docs_since_last_seen <= 0.00",
+              "count_100": "3.00 < count_100 <= 9.00"
+            },
+            "fit_weighted_r2": 0.1239857697824791,
+            "validation_weighted_r2": 0.10906960136757138,
+            "validation_weighted_rmse": 0.16491837280705252,
+            "check_fraction_violating_nested_counts": 0.607421875,
+            "anchor_absolute_error": 0.1906641159813376
+          }
+        },
+        "cat6": {
+          "probability": 0.7394578410487926,
+          "shap": {
+            "base_log_odds": 4.3040997875731195,
+            "contributions": {
+              "count_now": -0.12304692785549187,
+              "count_10": -0.050013030087038834,
+              "count_100": -0.04164749513154888,
+              "count_total": -0.17332126098032472,
+              "gap_prev": 0.10504577256566422,
+              "gap_mean": -2.97796426231793
+            }
+          },
+          "lime": {
+            "reference_probability": 0.9266612109552708,
+            "local_probability": 0.4518196326582099,
+            "contributions": {
+              "count_now": -0.06377224705221725,
+              "count_10": 0.012933034883631081,
+              "count_100": 0.02451473073344408,
+              "count_total": 0.06558391508465145,
+              "gap_prev": 0.003746883639811121,
+              "gap_mean": -0.5178478955863813
+            },
+            "conditions": {
+              "gap_mean": "gap_mean > 68.92",
+              "count_total": "52.00 < count_total <= 241.00",
+              "count_now": "count_now <= 1.00",
+              "count_100": "3.00 < count_100 <= 9.00",
+              "count_10": "1.00 < count_10 <= 2.00",
+              "gap_prev": "gap_prev <= 1.00"
+            },
+            "fit_weighted_r2": 0.7135678641487679,
+            "validation_weighted_r2": 0.7362763262355023,
+            "validation_weighted_rmse": 0.14288374634980167,
+            "check_fraction_violating_nested_counts": 0.60546875,
+            "anchor_absolute_error": 0.28763820839058274
+          }
+        }
+      }
+    },
+    {
+      "kind": "FN",
+      "row": 600742,
+      "batch": 9726,
+      "token": 21242,
+      "token_text": "lict",
+      "observed_next_gap_batches": 10,
+      "target": 1,
+      "inputs": {
+        "count_now": 1.0,
+        "count_10": 1.0,
+        "count_100": 1.0,
+        "count_total": 8.0,
+        "gap_prev": 2170.0,
+        "gap_mean": 1270.0,
+        "active_batches_total": 8.0,
+        "batches_since_first_inclusive": 8891.0,
+        "completed_docs_with_token": 7.0,
+        "completed_doc_fraction_smoothed": 0.00295043271034956,
+        "count_in_current_doc": 1.0,
+        "tokens_seen_in_current_doc": 1338.0,
+        "completed_docs_since_last_seen": 560.0,
+        "max_count_in_completed_doc": 1.0
+      },
+      "models": {
+        "article": {
+          "probability": 0.21059788166544627,
+          "shap": {
+            "base_log_odds": 4.274532098601656,
+            "contributions": {
+              "count_now": -0.0327312007619102,
+              "count_10": -0.07173442745851921,
+              "count_100": -0.22737474613085448,
+              "count_total": -0.34375797304456795,
+              "gap_prev": -0.09556594006202801,
+              "gap_mean": -1.0913405576341708,
+              "active_batches_total": -0.14200095227972442,
+              "batches_since_first_inclusive": -0.0795085960322933,
+              "completed_docs_with_token": -0.05527698951836315,
+              "completed_doc_fraction_smoothed": -2.7734634551908006,
+              "count_in_current_doc": -0.2830274924709338,
+              "tokens_seen_in_current_doc": 0.052263345477299966,
+              "completed_docs_since_last_seen": -0.040146908503789304,
+              "max_count_in_completed_doc": -0.4121915106097199
+            }
+          },
+          "lime": {
+            "reference_probability": 1.0566282021039972,
+            "local_probability": 0.536141853092,
+            "contributions": {
+              "count_now": -0.004557708869300715,
+              "count_10": -0.005910377610805779,
+              "count_100": -0.008340587362020521,
+              "count_total": -0.021131442082265358,
+              "gap_prev": -0.003240070287936977,
+              "gap_mean": -0.07277030972044257,
+              "active_batches_total": -0.015900413861275338,
+              "batches_since_first_inclusive": -0.0015434265076696334,
+              "completed_docs_with_token": -0.011120670313370959,
+              "completed_doc_fraction_smoothed": -0.28689805043766065,
+              "count_in_current_doc": -0.09127704495799513,
+              "tokens_seen_in_current_doc": -0.0005385277209447376,
+              "completed_docs_since_last_seen": -0.0018676017443230203,
+              "max_count_in_completed_doc": 0.004609882464014204
+            },
+            "conditions": {
+              "completed_doc_fraction_smoothed": "completed_doc_fraction_smoothed <= 0.04",
+              "count_in_current_doc": "count_in_current_doc <= 1.00",
+              "gap_mean": "gap_mean > 68.92",
+              "count_total": "count_total <= 52.00",
+              "active_batches_total": "active_batches_total <= 38.00",
+              "completed_docs_with_token": "completed_docs_with_token <= 26.00",
+              "count_100": "count_100 <= 3.00",
+              "count_10": "count_10 <= 1.00",
+              "max_count_in_completed_doc": "max_count_in_completed_doc <= 6.00",
+              "count_now": "count_now <= 1.00",
+              "gap_prev": "gap_prev > 42.00",
+              "completed_docs_since_last_seen": "completed_docs_since_last_seen > 13.00",
+              "batches_since_first_inclusive": "batches_since_first_inclusive > 5991.00",
+              "tokens_seen_in_current_doc": "1038.00 < tokens_seen_in_current_doc <= 2350.00"
+            },
+            "fit_weighted_r2": 0.6258556473798644,
+            "validation_weighted_r2": 0.6399769770373213,
+            "validation_weighted_rmse": 0.10744218475435452,
+            "check_fraction_violating_nested_counts": 0.607421875,
+            "anchor_absolute_error": 0.3255439714265538
+          }
+        },
+        "cat6": {
+          "probability": 0.22180623603014296,
+          "shap": {
+            "base_log_odds": 4.3040997875731195,
+            "contributions": {
+              "count_now": -0.13033901668420161,
+              "count_10": -0.25779943623124374,
+              "count_100": -0.6766101965925678,
+              "count_total": -1.296393973776556,
+              "gap_prev": -0.14430379103800295,
+              "gap_mean": -3.0538247302897563
+            }
+          },
+          "lime": {
+            "reference_probability": 0.9698777386283549,
+            "local_probability": 0.3166605071942361,
+            "contributions": {
+              "count_now": -0.06458100740774037,
+              "count_10": -0.00038189452119159983,
+              "count_100": 0.004460520949550884,
+              "count_total": -0.08128336638576575,
+              "gap_prev": 0.0007099573314923712,
+              "gap_mean": -0.5121414414004644
+            },
+            "conditions": {
+              "gap_mean": "gap_mean > 68.92",
+              "count_total": "count_total <= 52.00",
+              "count_now": "count_now <= 1.00",
+              "count_100": "count_100 <= 3.00",
+              "gap_prev": "gap_prev > 42.00",
+              "count_10": "count_10 <= 1.00"
+            },
+            "fit_weighted_r2": 0.7007878521552275,
+            "validation_weighted_r2": 0.7232225053521621,
+            "validation_weighted_rmse": 0.147407639712012,
+            "check_fraction_violating_nested_counts": 0.60546875,
+            "anchor_absolute_error": 0.09485427116409315
+          }
+        }
+      }
+    }
+  ],
+  "validation_groups": {
+    "all": {
+      "article": {
+        "n": 789590,
+        "positives": 661131,
+        "ap": 0.986441546401101,
+        "false_positives": 55936,
+        "false_negatives": 33081
+      },
+      "cat6": {
+        "n": 789590,
+        "positives": 661131,
+        "ap": 0.9853464921624334,
+        "false_positives": 56902,
+        "false_negatives": 36889
+      }
+    },
+    "1-10": {
+      "article": {
+        "n": 13312,
+        "positives": 2572,
+        "ap": 0.40217955151122253,
+        "false_positives": 453,
+        "false_negatives": 2098
+      },
+      "cat6": {
+        "n": 13312,
+        "positives": 2572,
+        "ap": 0.2940607174087979,
+        "false_positives": 134,
+        "false_negatives": 2433
+      }
+    },
+    "11-100": {
+      "article": {
+        "n": 128940,
+        "positives": 54811,
+        "ap": 0.6366555419233855,
+        "false_positives": 16591,
+        "false_negatives": 27704
+      },
+      "cat6": {
+        "n": 128940,
+        "positives": 54811,
+        "ap": 0.580456387504214,
+        "false_positives": 15929,
+        "false_negatives": 32088
+      }
+    },
+    "101+": {
+      "article": {
+        "n": 647338,
+        "positives": 603748,
+        "ap": 0.9937520931422174,
+        "false_positives": 38892,
+        "false_negatives": 3279
+      },
+      "cat6": {
+        "n": 647338,
+        "positives": 603748,
+        "ap": 0.9932924091579589,
+        "false_positives": 40839,
+        "false_negatives": 2368
+      }
+    }
+  }
+}
