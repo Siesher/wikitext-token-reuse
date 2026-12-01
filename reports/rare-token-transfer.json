@@ -1,0 +1,606 @@
+{
+  "command": "uv run --frozen python tools/evaluate_rare_transfer.py --output reports/rare-token-transfer.json",
+  "source": {
+    "parquet_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/train-00001-of-00002.parquet",
+    "parquet_sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+    "tokenizer_url": "https://huggingface.co/Qwen/Qwen2-0.5B/resolve/91d2aff3f957f99e4c74c962f2f408dcc88a18d8/tokenizer.json",
+    "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "nonblank_rows": 120000,
+    "source_row_counts": {
+      "scanned_rows": 185878,
+      "null_rows": 0,
+      "blank_rows": 65878
+    },
+    "prefix_nonblank_rows": 95000,
+    "prefix_token_count": 10087081,
+    "suffix_nonblank_rows": 25000,
+    "suffix_first_nonblank_row_one_based": 95001,
+    "encoding_chunk_rows": 2048,
+    "encoding_chunk_breaks_after_nonblank_rows": [
+      55000,
+      80000,
+      95000
+    ],
+    "prefix_int32_sha256": "eaeaf5ae17ce08fd0b3c46966c656e58176c8d0fed895d9b720e1da76b74c0bc",
+    "stream_int32_sha256": "5549ebd645f516fd614c22f15cbcf6cbd8c37fe54297e3181098288b805d55e2",
+    "tokens": 12753439,
+    "full_batches": 12454
+  },
+  "weights_sha256": {
+    "logistic.joblib": "8bbfbbc5a8e6f15322294bdc64054cbebf81fcc2478e70476bfc0acdf491be0e",
+    "cat6.cbm": "1a05ed7ceee3c2b2a812719a5904b5b5f018bcdf0d7b1186eff1aaf4459fcd27"
+  },
+  "spelling_train_array_sha256": {
+    "train_x.npy": "d9ddd0ff983cf8cbea6a4a702be64f23af5f4b06e1c65596739c77110c70995c",
+    "train_token.npy": "39fae4dd237b928301e8e83895116d1717fffe3e233c08d3de32e0d72be2736a",
+    "train_batch.npy": "600bcde25fe6c47a6f5a8771e3fa03bdbc0328712fd737c17eb94ac7bf5f6110",
+    "train_y.npy": "85d5870f291436675892a94534f7358ea64f83f6940f817b804de420f5b65083"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "tokenizers": "0.23.3"
+  },
+  "protocol": {
+    "training": "Frozen logistic and CatBoost6 weights from the early part of shard one, seed 42.",
+    "start_batch": 9900,
+    "stop_batch_exclusive": 11900,
+    "numbering": "Zero-based from the start of shard two; cumulative counts include the prefix.",
+    "tokens_per_batch": 1024,
+    "target": "At least one occurrence in batches t+1 through t+100 inclusive.",
+    "horizon": 100,
+    "observation": "One unique input token ID in the current batch.",
+    "bins": "Disjoint bins of cumulative occurrences through the current batch, including repeated positions.",
+    "first_singleton": "First appearance on this shard, exactly one occurrence in the current batch.",
+    "metrics": "Non-interpolated average precision. For no-return AP, invert the label and negate the score.",
+    "simple_rules": {
+      "frequency": "Cumulative count / (batch index + 1).",
+      "freq100": "Count in the last 100 batches including this batch.",
+      "recency": "Negative gap to the previous distinct batch, first appearances are ranked last."
+    },
+    "blocks": "Ten consecutive 200-batch blocks; adjacent 100-batch target windows overlap.",
+    "scope": "A transfer check on another training shard, evaluated after defining bins on the primary holdout.",
+    "paired_rare_spelling": "Two CatBoost models trained only on first-shard training rows with 1 to 10 cumulative occurrences. Both receive the six counts/gaps; the second adds nine properties of the current decoded token. The hyperparameters, evaluation interval and cohorts were fixed before this transfer check."
+  },
+  "groups": {
+    "all": {
+      "observations": 810887,
+      "positive_observations": 680416,
+      "positive_rate": 0.8391008858200958,
+      "return_ap": {
+        "frequency": 0.9838687440035458,
+        "freq100": 0.9677489570570988,
+        "recency": 0.9337166647154453,
+        "logistic": 0.9833348839857687,
+        "cat6": 0.9853799233586948
+      },
+      "no_return_ap": {
+        "frequency": 0.6372269481037207,
+        "freq100": 0.47159090883356375,
+        "recency": 0.49956021846281456,
+        "logistic": 0.6396675559860698,
+        "cat6": 0.6590371762650238
+      },
+      "mean_predicted_return_probability": {
+        "logistic": 0.882779106923979,
+        "cat6": 0.8342088976484575
+      },
+      "best_simple_rule": "frequency",
+      "cat6_minus_best_simple_rule_ap": 0.001511179355148995,
+      "blocks": [
+        {
+          "start_batch": 9900,
+          "observations": 82089,
+          "positive_observations": 69014,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0017332217633349023
+        },
+        {
+          "start_batch": 10100,
+          "observations": 80316,
+          "positive_observations": 67690,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0018253051940113618
+        },
+        {
+          "start_batch": 10300,
+          "observations": 81914,
+          "positive_observations": 68712,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.001314707096275347
+        },
+        {
+          "start_batch": 10500,
+          "observations": 79296,
+          "positive_observations": 66749,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0013423008650625956
+        },
+        {
+          "start_batch": 10700,
+          "observations": 81876,
+          "positive_observations": 68417,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0017191629595754154
+        },
+        {
+          "start_batch": 10900,
+          "observations": 80078,
+          "positive_observations": 67288,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0015318501804115758
+        },
+        {
+          "start_batch": 11100,
+          "observations": 80788,
+          "positive_observations": 67737,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.001356505144142206
+        },
+        {
+          "start_batch": 11300,
+          "observations": 81956,
+          "positive_observations": 68749,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0014297183003514347
+        },
+        {
+          "start_batch": 11500,
+          "observations": 81217,
+          "positive_observations": 67835,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0013656799846606393
+        },
+        {
+          "start_batch": 11700,
+          "observations": 81357,
+          "positive_observations": 68225,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0015082487439068704
+        }
+      ]
+    },
+    "first_singleton": {
+      "observations": 850,
+      "positive_observations": 104,
+      "positive_rate": 0.1223529411764706,
+      "return_ap": {
+        "frequency": 0.16833094176378438,
+        "freq100": 0.1223529411764706,
+        "recency": 0.1223529411764706,
+        "logistic": 0.1223529411764706,
+        "cat6": 0.1223529411764706
+      },
+      "no_return_ap": {
+        "frequency": 0.8896201295612268,
+        "freq100": 0.8776470588235294,
+        "recency": 0.8776470588235294,
+        "logistic": 0.8776470588235294,
+        "cat6": 0.8776470588235294
+      },
+      "mean_predicted_return_probability": {
+        "logistic": 0.5291830815258836,
+        "cat6": 0.2525747423447374
+      },
+      "best_simple_rule": "frequency",
+      "cat6_minus_best_simple_rule_ap": -0.045978000587313786,
+      "blocks": [
+        {
+          "start_batch": 9900,
+          "observations": 87,
+          "positive_observations": 16,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.10311040412202765
+        },
+        {
+          "start_batch": 10100,
+          "observations": 85,
+          "positive_observations": 17,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.08920226015814253
+        },
+        {
+          "start_batch": 10300,
+          "observations": 90,
+          "positive_observations": 8,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.08415404040404041
+        },
+        {
+          "start_batch": 10500,
+          "observations": 72,
+          "positive_observations": 5,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.08141935442535142
+        },
+        {
+          "start_batch": 10700,
+          "observations": 77,
+          "positive_observations": 7,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.0
+        },
+        {
+          "start_batch": 10900,
+          "observations": 42,
+          "positive_observations": 5,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.13234811165845653
+        },
+        {
+          "start_batch": 11100,
+          "observations": 133,
+          "positive_observations": 8,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.009319040296119047
+        },
+        {
+          "start_batch": 11300,
+          "observations": 108,
+          "positive_observations": 16,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.0783834037483882
+        },
+        {
+          "start_batch": 11500,
+          "observations": 57,
+          "positive_observations": 11,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.050771594772989787
+        },
+        {
+          "start_batch": 11700,
+          "observations": 99,
+          "positive_observations": 11,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": -0.06106276485955631
+        }
+      ]
+    },
+    "total_2_to_10": {
+      "observations": 10347,
+      "positive_observations": 2052,
+      "positive_rate": 0.19831835314583937,
+      "return_ap": {
+        "frequency": 0.2184686787387066,
+        "freq100": 0.2596073090115839,
+        "recency": 0.23740655799978191,
+        "logistic": 0.25243349267771925,
+        "cat6": 0.28781122258488373
+      },
+      "no_return_ap": {
+        "frequency": 0.8215145593235871,
+        "freq100": 0.8327636283340678,
+        "recency": 0.8135424702649019,
+        "logistic": 0.8288361692286976,
+        "cat6": 0.8397697123634978
+      },
+      "mean_predicted_return_probability": {
+        "logistic": 0.2068038085624901,
+        "cat6": 0.24657753736353955
+      },
+      "best_simple_rule": "freq100",
+      "cat6_minus_best_simple_rule_ap": 0.02820391357329982,
+      "blocks": [
+        {
+          "start_batch": 9900,
+          "observations": 1176,
+          "positive_observations": 213,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.025605310922077573
+        },
+        {
+          "start_batch": 10100,
+          "observations": 1156,
+          "positive_observations": 282,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.03759196786693286
+        },
+        {
+          "start_batch": 10300,
+          "observations": 1140,
+          "positive_observations": 214,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.025910666034764496
+        },
+        {
+          "start_batch": 10500,
+          "observations": 982,
+          "positive_observations": 213,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.025825793631815253
+        },
+        {
+          "start_batch": 10700,
+          "observations": 1053,
+          "positive_observations": 227,
+          "best_simple_rule": "recency",
+          "cat6_minus_best_simple_rule_ap": 0.04262894413681362
+        },
+        {
+          "start_batch": 10900,
+          "observations": 878,
+          "positive_observations": 159,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.018072731543102377
+        },
+        {
+          "start_batch": 11100,
+          "observations": 1017,
+          "positive_observations": 163,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.04215288134472911
+        },
+        {
+          "start_batch": 11300,
+          "observations": 1043,
+          "positive_observations": 207,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.017256942234221417
+        },
+        {
+          "start_batch": 11500,
+          "observations": 929,
+          "positive_observations": 208,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.03760793368199211
+        },
+        {
+          "start_batch": 11700,
+          "observations": 973,
+          "positive_observations": 166,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.021568592661740132
+        }
+      ]
+    },
+    "total_11_to_100": {
+      "observations": 118351,
+      "positive_observations": 47963,
+      "positive_rate": 0.4052606230619091,
+      "return_ap": {
+        "frequency": 0.49290558862147105,
+        "freq100": 0.4857224072687564,
+        "recency": 0.47776221238498023,
+        "logistic": 0.5237969876355282,
+        "cat6": 0.55723740408006
+      },
+      "no_return_ap": {
+        "frequency": 0.6826512393475561,
+        "freq100": 0.6445512646461813,
+        "recency": 0.6538905324603567,
+        "logistic": 0.6954663503063365,
+        "cat6": 0.7128234697870106
+      },
+      "mean_predicted_return_probability": {
+        "logistic": 0.5476688687242572,
+        "cat6": 0.4144863435523113
+      },
+      "best_simple_rule": "frequency",
+      "cat6_minus_best_simple_rule_ap": 0.0643318154585889,
+      "blocks": [
+        {
+          "start_batch": 9900,
+          "observations": 12494,
+          "positive_observations": 5303,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0649119250915311
+        },
+        {
+          "start_batch": 10100,
+          "observations": 12613,
+          "positive_observations": 5519,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.06506420705210625
+        },
+        {
+          "start_batch": 10300,
+          "observations": 12098,
+          "positive_observations": 4832,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.06059598139492095
+        },
+        {
+          "start_batch": 10500,
+          "observations": 11379,
+          "positive_observations": 4460,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.06874865091049065
+        },
+        {
+          "start_batch": 10700,
+          "observations": 12671,
+          "positive_observations": 5310,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.051327272894298503
+        },
+        {
+          "start_batch": 10900,
+          "observations": 11409,
+          "positive_observations": 4666,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.05706264618367185
+        },
+        {
+          "start_batch": 11100,
+          "observations": 11221,
+          "positive_observations": 4229,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.06601016095395129
+        },
+        {
+          "start_batch": 11300,
+          "observations": 11800,
+          "positive_observations": 4687,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.06360863298443575
+        },
+        {
+          "start_batch": 11500,
+          "observations": 11254,
+          "positive_observations": 4414,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.06795264798897094
+        },
+        {
+          "start_batch": 11700,
+          "observations": 11412,
+          "positive_observations": 4543,
+          "best_simple_rule": "freq100",
+          "cat6_minus_best_simple_rule_ap": 0.06443040026144536
+        }
+      ]
+    },
+    "total_over_100": {
+      "observations": 681339,
+      "positive_observations": 630297,
+      "positive_rate": 0.9250857502652864,
+      "return_ap": {
+        "frequency": 0.9912029046498341,
+        "freq100": 0.983424244308827,
+        "recency": 0.9637931787276298,
+        "logistic": 0.9905328928685266,
+        "cat6": 0.9924117158829853
+      },
+      "no_return_ap": {
+        "frequency": 0.34656826155340537,
+        "freq100": 0.24411791453121418,
+        "recency": 0.23039932245637937,
+        "logistic": 0.35272782286562276,
+        "cat6": 0.39514752760553107
+      },
+      "mean_predicted_return_probability": {
+        "logistic": 0.951695615203866,
+        "cat6": 0.9167657375133547
+      },
+      "best_simple_rule": "frequency",
+      "cat6_minus_best_simple_rule_ap": 0.0012088112331511969,
+      "blocks": [
+        {
+          "start_batch": 9900,
+          "observations": 68332,
+          "positive_observations": 63482,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0014315023510192981
+        },
+        {
+          "start_batch": 10100,
+          "observations": 66462,
+          "positive_observations": 61872,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0014144996789697828
+        },
+        {
+          "start_batch": 10300,
+          "observations": 68586,
+          "positive_observations": 63658,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0010761636010290232
+        },
+        {
+          "start_batch": 10500,
+          "observations": 66863,
+          "positive_observations": 62071,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0010781407563315026
+        },
+        {
+          "start_batch": 10700,
+          "observations": 68075,
+          "positive_observations": 62873,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.001427699450089026
+        },
+        {
+          "start_batch": 10900,
+          "observations": 67749,
+          "positive_observations": 62458,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0012909869928865447
+        },
+        {
+          "start_batch": 11100,
+          "observations": 68417,
+          "positive_observations": 63337,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0011253786101577123
+        },
+        {
+          "start_batch": 11300,
+          "observations": 69005,
+          "positive_observations": 63839,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.001142245574171863
+        },
+        {
+          "start_batch": 11500,
+          "observations": 68977,
+          "positive_observations": 63202,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0009792187004755704
+        },
+        {
+          "start_batch": 11700,
+          "observations": 68873,
+          "positive_observations": 63505,
+          "best_simple_rule": "frequency",
+          "cat6_minus_best_simple_rule_ap": 0.0011873778827904413
+        }
+      ]
+    }
+  },
+  "paired_rare_spelling": {
+    "train_rows": 258377,
+    "fixed_switch": {
+      "protocol": "Descriptive comparison added after the two windows had been examined. For cumulative counts 1 to 10, replace the general CatBoost6 probabilities by the indicated specialist; leave all other scores intact. No blending, threshold search or recalibration.",
+      "rare_rows": 11197,
+      "all_rows": 810887,
+      "general_cat6": {
+        "rare_ap": 0.27648023308278846,
+        "rare_brier": 0.15433938826151425,
+        "all_ap": 0.9853799233586948,
+        "all_brier": 0.07981193265137242
+      },
+      "history_switch": {
+        "rare_ap": 0.27601349334866543,
+        "rare_brier": 0.1535070316144116,
+        "all_ap": 0.9853808561708683,
+        "all_brier": 0.07980043919127548
+      },
+      "spelling_switch": {
+        "rare_ap": 0.2827702526181636,
+        "rare_brier": 0.1526035773079074,
+        "all_ap": 0.9853815073105447,
+        "all_brier": 0.07978796399082225
+      }
+    },
+    "cohorts": {
+      "rare_1_10": {
+        "rows": 11197,
+        "positives": 2156,
+        "prevalence": 0.1925515763150844,
+        "history_ap": 0.27601349334866543,
+        "spelling_ap": 0.2827702526181636,
+        "delta_ap": 0.006756759269498147,
+        "history_brier": 0.1535070316144116,
+        "spelling_brier": 0.1526035773079074,
+        "delta_brier": -0.0009034543065041811
+      },
+      "first_single": {
+        "rows": 850,
+        "positives": 104,
+        "prevalence": 0.1223529411764706,
+        "history_ap": 0.1223529411764706,
+        "spelling_ap": 0.12481761512267228,
+        "delta_ap": 0.002464673946201687,
+        "history_brier": 0.12421558030536883,
+        "spelling_brier": 0.11841330655465977,
+        "delta_brier": -0.005802273750709061
+      }
+    }
+  }
+}
