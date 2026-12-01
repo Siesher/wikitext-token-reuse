@@ -10,7 +10,7 @@
 [![Python](https://img.shields.io/badge/Python-3.11–3.13-818CF8?logo=python&logoColor=white)](pyproject.toml)
 [![WikiText-103](https://img.shields.io/badge/Hugging_Face-WikiText--103-A5B4FC?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/Salesforce/wikitext)
 
-[Итоговый ноутбук](notebooks/final_token_reuse.ipynb) · [Слайды для защиты](presentation/defense.pdf) · [Результаты](#результаты) · [Запуск](#как-открыть-и-повторить-итоговую-работу)
+[Итоговый ноутбук](notebooks/final_token_reuse.ipynb) · [3D-презентация для защиты](presentation/defense-3d.pptx) · [Результаты](#результаты) · [Запуск](#как-открыть-и-повторить-итоговую-работу)
 
 </div>
 
@@ -44,6 +44,9 @@ uv run --locked --extra notebook jupyter lab notebooks/final_token_reuse.ipynb
 | [Этап 2б](notebooks/stage_2b_anomalies_baseline.ipynb) | EDA, baseline, аномалии и проверка их обработки |
 | [Этап 3](notebooks/stage_3_model_selection.ipynb) | Сравнение классов моделей, проверка признаков, обучение и выбор гиперпараметров |
 | [Итоговый ноутбук](notebooks/final_token_reuse.ipynb) | Весь путь до официального теста, объяснения двух моделей, ошибки и выводы |
+| [Анимированная 3D-презентация](presentation/defense-3d.pptx) | Редактируемые слайды с заметками докладчика. Для воспроизведения движения включите режим показа в PowerPoint |
+| [Интерактивная версия для браузера](presentation/defense-3d.html) | Скачайте HTML через **Download raw file** и откройте его локально. Стрелки переключают слайды. На слайде о кэше можно повернуть сцену и проиграть попадание или промах |
+| [Видеопревью](presentation/defense-3d-preview.mp4) | Короткий обзор показа и работы кэша |
 | [Презентация с заметками](presentation/defense.pptx) · [Версия PDF](presentation/defense.pdf) | Девять слайдов для десятиминутной защиты |
 
 **Личный вклад.** Siesher — единственный участник проекта. В индивидуальную работу входят постановка прогноза, подготовка событий и временного разбиения, EDA, проверка аномалий, сравнение моделей, симулятор кэша, интерпретация ошибок и материалы защиты. Для подготовки кода, проверок и оформления использовались ИИ-инструменты.
