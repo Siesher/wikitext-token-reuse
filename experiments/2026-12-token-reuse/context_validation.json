@@ -1,0 +1,58 @@
+{
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/validation-00000-of-00001.parquet",
+  "source_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+  "tokens_sha256": "da29bc2443fb92e37ced9b6cf880fd971b49539d8b2723c6a0194d75abd63444",
+  "headings_sha256": "9e12aad14b057b8764d8499ade474d71d5421d84ae8f39ff5c5855596e4a724a",
+  "capacity_selection_sha256": "2fc9cb0d60e20cf9d8e2181a19727b96a8718e1af0ffec3ad74189f2803a1c92",
+  "legacy_holdout_sha256": "57181a002d31e767c4f67d607ba5e362434b36e3c599ec114e0f304095ccfa8d",
+  "evaluation_batches_half_open": [
+    99,
+    156
+  ],
+  "observations": 23501,
+  "positives": 19669,
+  "scored_batches": 57,
+  "future_horizon_batches": 100,
+  "official_test_used": false,
+  "static_prior": {
+    "average_precision": 0.984848788739316,
+    "cache": {
+      "2048": {
+        "requests": 23501,
+        "hits": 13653,
+        "misses": 9848,
+        "hit_rate": 0.5809540019573635,
+        "h2d_bytes": 46778368,
+        "d2h_bytes": 70590464,
+        "traffic_bytes": 117368832
+      }
+    }
+  },
+  "history_prior": {
+    "average_precision": 0.9862441936150386,
+    "cache": {
+      "1968": {
+        "requests": 23501,
+        "hits": 13579,
+        "misses": 9922,
+        "hit_rate": 0.5778051997787328,
+        "h2d_bytes": 47308800,
+        "d2h_bytes": 71120896,
+        "traffic_bytes": 118429696,
+        "delta_traffic_percent_vs_static2048": 0.9038719921827365
+      },
+      "2048": {
+        "requests": 23501,
+        "hits": 13763,
+        "misses": 9738,
+        "hit_rate": 0.5856346538445173,
+        "h2d_bytes": 45989888,
+        "d2h_bytes": 69801984,
+        "traffic_bytes": 115791872,
+        "delta_traffic_percent_vs_static2048": -1.3435935018932477
+      }
+    }
+  },
+  "delta_average_precision": 0.001395404875722539
+}

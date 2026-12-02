@@ -1,0 +1,274 @@
+{
+  "source": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1/validation-00000-of-00001.parquet",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "metadata": "https://huggingface.co/api/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1?expand=true",
+  "source_file_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "source_file_bytes": 657209,
+  "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+  "rows": 3760,
+  "nonblank_rows": 2461,
+  "tokens": 262210,
+  "tokens_int32_sha256": "da29bc2443fb92e37ced9b6cf880fd971b49539d8b2723c6a0194d75abd63444",
+  "boundaries_sha256": "9e12aad14b057b8764d8499ade474d71d5421d84ae8f39ff5c5855596e4a724a",
+  "article_boundaries": 60,
+  "full_batches": 256,
+  "discarded_tail_tokens": 66,
+  "batch_tokens": 1024,
+  "horizon_batches": 100,
+  "reference": {
+    "shard": "primary",
+    "batches_half_open": [
+      0,
+      6000
+    ],
+    "labels_used": false
+  },
+  "model_semantic_sha256": "097ff3f9355b3fea645d3c232847aa3be16204370d88b9dc6ebe7ffe0fe7bcef",
+  "trained_article_prior": {
+    "shard": "primary",
+    "episode_starts": [
+      8300,
+      9000
+    ],
+    "local_fit_batches_half_open": [
+      99,
+      400
+    ],
+    "features": [
+      "logit_article_catboost",
+      "logit_reference_batch_presence"
+    ],
+    "probability_clip": [
+      1e-06,
+      0.999999
+    ],
+    "C": 1.0,
+    "solver": "lbfgs",
+    "observations": 243467,
+    "positives": 203877,
+    "coefficients": [
+      0.5665198530860721,
+      0.6503468013088671
+    ],
+    "intercept": 3.4276463744463688
+  },
+  "cache": {
+    "primary_capacity_rows": 2048,
+    "secondary_capacity_rows": 1843,
+    "row_bytes": 7168,
+    "initial_residents": 0,
+    "initial_host_rows": 0
+  },
+  "episode": {
+    "start_batch": 0,
+    "stop_including_label_tail": 256,
+    "periods": {
+      "early": {
+        "local_batches_half_open": [
+          0,
+          99
+        ],
+        "requests": 38984,
+        "positives": 32841,
+        "policies": {
+          "local_occurrences": {
+            "average_precision": 0.9517050231907722,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5477118817976606,
+                "misses": 17632,
+                "h2d_bytes": 49717248,
+                "d2h_bytes": 111706112,
+                "traffic_bytes": 161423360
+              }
+            }
+          },
+          "local_batch_presence": {
+            "average_precision": 0.94560632354232,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5519443874410014,
+                "misses": 17467,
+                "h2d_bytes": 48534528,
+                "d2h_bytes": 110523392,
+                "traffic_bytes": 159057920
+              }
+            }
+          },
+          "static_prior": {
+            "average_precision": 0.9847542350149322,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5658988302893495,
+                "misses": 16923,
+                "h2d_bytes": 44635136,
+                "d2h_bytes": 106624000,
+                "traffic_bytes": 151259136
+              }
+            }
+          },
+          "prior_plus_local": {
+            "average_precision": 0.9829002658963552,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5715165195977837,
+                "misses": 16704,
+                "h2d_bytes": 43065344,
+                "d2h_bytes": 105054208,
+                "traffic_bytes": 148119552
+              }
+            }
+          },
+          "article_catboost": {
+            "average_precision": 0.9648653478127394,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5014621383131541,
+                "misses": 19435,
+                "h2d_bytes": 62641152,
+                "d2h_bytes": 124630016,
+                "traffic_bytes": 187271168
+              }
+            }
+          },
+          "trained_article_prior": {
+            "average_precision": 0.9803308263651414,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5487635953211574,
+                "misses": 17591,
+                "h2d_bytes": 49423360,
+                "d2h_bytes": 111412224,
+                "traffic_bytes": 160835584
+              }
+            }
+          }
+        }
+      },
+      "main": {
+        "local_batches_half_open": [
+          99,
+          156
+        ],
+        "requests": 23501,
+        "positives": 19669,
+        "policies": {
+          "local_occurrences": {
+            "average_precision": 0.9733207327789279,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5486575039360028,
+                "misses": 10607,
+                "h2d_bytes": 52218880,
+                "d2h_bytes": 76030976,
+                "traffic_bytes": 128249856
+              },
+              "1843": {
+                "hit_rate": 0.5297646908642185,
+                "misses": 11051,
+                "h2d_bytes": 55401472,
+                "d2h_bytes": 79213568,
+                "traffic_bytes": 134615040
+              }
+            }
+          },
+          "local_batch_presence": {
+            "average_precision": 0.9760447979645145,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5614229181736947,
+                "misses": 10307,
+                "h2d_bytes": 50068480,
+                "d2h_bytes": 73880576,
+                "traffic_bytes": 123949056
+              },
+              "1843": {
+                "hit_rate": 0.544402365856772,
+                "misses": 10707,
+                "h2d_bytes": 52935680,
+                "d2h_bytes": 76747776,
+                "traffic_bytes": 129683456
+              }
+            }
+          },
+          "static_prior": {
+            "average_precision": 0.984848788739316,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5809540019573635,
+                "misses": 9848,
+                "h2d_bytes": 46778368,
+                "d2h_bytes": 70590464,
+                "traffic_bytes": 117368832
+              },
+              "1843": {
+                "hit_rate": 0.5614229181736947,
+                "misses": 10307,
+                "h2d_bytes": 50068480,
+                "d2h_bytes": 73880576,
+                "traffic_bytes": 123949056
+              }
+            }
+          },
+          "prior_plus_local": {
+            "average_precision": 0.9821158338513596,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5792944981064636,
+                "misses": 9887,
+                "h2d_bytes": 47057920,
+                "d2h_bytes": 70870016,
+                "traffic_bytes": 117927936
+              },
+              "1843": {
+                "hit_rate": 0.5612101612697332,
+                "misses": 10312,
+                "h2d_bytes": 50104320,
+                "d2h_bytes": 73916416,
+                "traffic_bytes": 124020736
+              }
+            }
+          },
+          "article_catboost": {
+            "average_precision": 0.9790692887593767,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.529551933960257,
+                "misses": 11056,
+                "h2d_bytes": 55437312,
+                "d2h_bytes": 79249408,
+                "traffic_bytes": 134686720
+              },
+              "1843": {
+                "hit_rate": 0.5132547551168035,
+                "misses": 11439,
+                "h2d_bytes": 58182656,
+                "d2h_bytes": 81994752,
+                "traffic_bytes": 140177408
+              }
+            }
+          },
+          "trained_article_prior": {
+            "average_precision": 0.9841442651411406,
+            "cache": {
+              "2048": {
+                "hit_rate": 0.5626994595974639,
+                "misses": 10277,
+                "h2d_bytes": 49853440,
+                "d2h_bytes": 73665536,
+                "traffic_bytes": 123518976
+              },
+              "1843": {
+                "hit_rate": 0.5464448321348028,
+                "misses": 10659,
+                "h2d_bytes": 52591616,
+                "d2h_bytes": 76403712,
+                "traffic_bytes": 128995328
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

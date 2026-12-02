@@ -1,0 +1,2062 @@
+{
+  "protocol": {
+    "target": "present in any of batches t+1 ... t+100",
+    "reference_batches": [
+      0,
+      6000
+    ],
+    "reference_supervised_anchor_batches": [
+      0,
+      5900
+    ],
+    "batch_tokens": 1024,
+    "warmup": 99,
+    "measured": 450,
+    "total": 649,
+    "primary_metric": "unweighted mean of episode average precision (AP)",
+    "model_features": {
+      "history_prior": [
+        "count_now",
+        "count_10",
+        "count_100",
+        "count_total",
+        "gap_prev",
+        "gap_mean",
+        "active_batches_total",
+        "batches_since_first_inclusive",
+        "completed_docs_with_token",
+        "completed_doc_fraction_smoothed",
+        "count_in_current_doc",
+        "tokens_seen_in_current_doc",
+        "completed_docs_since_last_seen",
+        "max_count_in_completed_doc",
+        "reference_batch_presence"
+      ],
+      "return_prior_model": [
+        "count_now",
+        "count_10",
+        "count_100",
+        "count_total",
+        "gap_prev",
+        "gap_mean",
+        "active_batches_total",
+        "batches_since_first_inclusive",
+        "completed_docs_with_token",
+        "completed_doc_fraction_smoothed",
+        "count_in_current_doc",
+        "tokens_seen_in_current_doc",
+        "completed_docs_since_last_seen",
+        "max_count_in_completed_doc",
+        "reference_batch_presence",
+        "conditional_return",
+        "log_return_support"
+      ],
+      "text_context_model": [
+        "count_now",
+        "count_10",
+        "count_100",
+        "count_total",
+        "gap_prev",
+        "gap_mean",
+        "active_batches_total",
+        "batches_since_first_inclusive",
+        "completed_docs_with_token",
+        "completed_doc_fraction_smoothed",
+        "count_in_current_doc",
+        "tokens_seen_in_current_doc",
+        "completed_docs_since_last_seen",
+        "max_count_in_completed_doc",
+        "reference_batch_presence",
+        "conditional_return",
+        "log_return_support",
+        "topic_match_current",
+        "topic_match_previous"
+      ]
+    },
+    "catboost": {
+      "iterations": 180,
+      "depth": 6,
+      "learning_rate": 0.1,
+      "l2_leaf_reg": 5,
+      "loss_function": "Logloss",
+      "thread_count": 6,
+      "random_seed": 42,
+      "verbose": false,
+      "allow_writing_files": false
+    },
+    "old_model_file_sha256": "926475447b65b1f4da4d2b6d623cbb0eec5eafc3c10420db5bfd722e02762179",
+    "old_blend_file_sha256": "c3ef0a5ce55ee1efa73c05519d78da374f1b2aca198b21b5e0b2a3bf9e2f2adc"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "catboost": "1.2.10"
+  },
+  "reference": {
+    "elapsed_seconds": 0.8822836069994082,
+    "additional_cpu_table_bytes": 30387200,
+    "static_prior_bytes": 1215488
+  },
+  "training": {
+    "episodes": [
+      {
+        "name": "train_6100",
+        "parquet_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_batches_half_open": [
+          6100,
+          6749
+        ],
+        "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+        "local_token_count": 664576,
+        "scored_batches_half_open": [
+          99,
+          549
+        ],
+        "future_label_batches": 100,
+        "tokens_sha256": "848aec4c1eb82840cced70c9b8d30a39581260f6c60d9b25112698e7ca0a3616",
+        "headings_sha256": "2e7a0fe70cde919bd349c18c1336e15dcbf7006ac68cc4e2900265ad9c4fb033",
+        "observations": 182681
+      },
+      {
+        "name": "train_6900",
+        "parquet_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_batches_half_open": [
+          6900,
+          7549
+        ],
+        "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+        "local_token_count": 664576,
+        "scored_batches_half_open": [
+          99,
+          549
+        ],
+        "future_label_batches": 100,
+        "tokens_sha256": "cba5c453007041aa55929cb8f5af6cc3c2fa6e75bb3635b11bb4d5bc45134a25",
+        "headings_sha256": "8304c2cf3de14daa1bc78370297a1e6180dfb0738d53979bf6727f068bdc2a3d",
+        "observations": 178622
+      },
+      {
+        "name": "train_7700",
+        "parquet_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_batches_half_open": [
+          7700,
+          8349
+        ],
+        "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+        "local_token_count": 664576,
+        "scored_batches_half_open": [
+          99,
+          549
+        ],
+        "future_label_batches": 100,
+        "tokens_sha256": "d8d6f13ae9c908cdf1cc7a92f43ef2ddef63c78f95a11fc7d038efb410fa6fa4",
+        "headings_sha256": "8144671806bbe18dec591c604e117dd180fd70d071fe0f346913e540e5afbb39",
+        "observations": 180750
+      },
+      {
+        "name": "train_8500",
+        "parquet_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_batches_half_open": [
+          8500,
+          9149
+        ],
+        "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+        "local_token_count": 664576,
+        "scored_batches_half_open": [
+          99,
+          549
+        ],
+        "future_label_batches": 100,
+        "tokens_sha256": "4a0e0126fc441cbfd5ce636ee6347e44eedabef9038550018ca0de042c6da6ae",
+        "headings_sha256": "78841bf50858455e7806bacc49288a01f24a3e5011c943b2e6b96775475fd6de",
+        "observations": 182631
+      },
+      {
+        "name": "train_9300",
+        "parquet_sha256": "74da360f23826045b3e6ac6375411fdb15f003030aa74f2596ed08b857cb9212",
+        "source_batches_half_open": [
+          9300,
+          9949
+        ],
+        "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+        "local_token_count": 664576,
+        "scored_batches_half_open": [
+          99,
+          549
+        ],
+        "future_label_batches": 100,
+        "tokens_sha256": "fa3709a0cdb37ead64b87b1096f81a74cdf6c1332c1ce44b8f210b8dd58e1891",
+        "headings_sha256": "f152979c8bb69c2f542dbe29753dc435ffe7a5ce61ae71e63623f84aad6c0a20",
+        "observations": 181583
+      }
+    ],
+    "observations": 906267,
+    "positives": 759889,
+    "fit_seconds": {
+      "history_prior": 3.2112018540010467,
+      "return_prior_model": 3.3833747129992844,
+      "text_context_model": 3.43349387499984
+    }
+  },
+  "episodes": [
+    {
+      "name": "transfer_525000",
+      "parquet_sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+      "source_nonempty_rows_half_open": [
+        525000,
+        533000
+      ],
+      "source_tokens": 862403,
+      "source_tokens_used_half_open": [
+        0,
+        664576
+      ],
+      "source_tokens_sha256": "09dc18c3e3924d67533d43a65df66871255488c7f744e8e9b0501cc1becf76b2",
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+      "local_token_count": 664576,
+      "scored_batches_half_open": [
+        99,
+        549
+      ],
+      "future_label_batches": 100,
+      "tokens_sha256": "dde089f549066f87b3c0a5816066f154c6b6f2efe790c038c35c8514bc060abe",
+      "headings_sha256": "b081e838c6e6dbe2e0fb1b2b679cf0a377e45857799d6564675b2eb7029ebb25",
+      "metrics": {
+        "local_frequency": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.979253961218868
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.7745605933092878
+            }
+          },
+          "matched": {
+            "concordance": 0.49779091117741564,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 2016,
+            "doubled_concordant_pairs": 208212
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 101164,
+              "misses": 80645,
+              "cold_misses": 14529,
+              "hit_rate": 0.5564300997200359,
+              "h2d_rows": 66116,
+              "d2h_rows": 80645,
+              "h2d_bytes": 473919488,
+              "d2h_bytes": 578063360,
+              "traffic_bytes": 1051982848
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 97807,
+              "misses": 84002,
+              "cold_misses": 14529,
+              "hit_rate": 0.537965667266197,
+              "h2d_rows": 69473,
+              "d2h_rows": 84002,
+              "h2d_bytes": 497982464,
+              "d2h_bytes": 602126336,
+              "traffic_bytes": 1100108800
+            }
+          }
+        },
+        "static_prior": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9852881158760368
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8451657490470817
+            }
+          },
+          "matched": {
+            "concordance": 0.5,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 209136,
+            "doubled_concordant_pairs": 209136
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 105585,
+              "misses": 76224,
+              "cold_misses": 14529,
+              "hit_rate": 0.5807468277147996,
+              "h2d_rows": 61695,
+              "d2h_rows": 76224,
+              "h2d_bytes": 442229760,
+              "d2h_bytes": 546373632,
+              "traffic_bytes": 988603392
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 102332,
+              "misses": 79477,
+              "cold_misses": 14529,
+              "hit_rate": 0.5628544241484195,
+              "h2d_rows": 64948,
+              "d2h_rows": 79477,
+              "h2d_bytes": 465547264,
+              "d2h_bytes": 569691136,
+              "traffic_bytes": 1035238400
+            }
+          }
+        },
+        "prior_plus_local": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.983210310202411
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8168038285639907
+            }
+          },
+          "matched": {
+            "concordance": 0.493377515109785,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 1978,
+            "doubled_concordant_pairs": 206366
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 104946,
+              "misses": 76863,
+              "cold_misses": 14529,
+              "hit_rate": 0.5772321502235863,
+              "h2d_rows": 62334,
+              "d2h_rows": 76863,
+              "h2d_bytes": 446810112,
+              "d2h_bytes": 550953984,
+              "traffic_bytes": 997764096
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 101663,
+              "misses": 80146,
+              "cold_misses": 14529,
+              "hit_rate": 0.5591747383242853,
+              "h2d_rows": 65617,
+              "d2h_rows": 80146,
+              "h2d_bytes": 470342656,
+              "d2h_bytes": 574486528,
+              "traffic_bytes": 1044829184
+            }
+          }
+        },
+        "previous_blend": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9855383704950329
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8398983766666619
+            }
+          },
+          "matched": {
+            "concordance": 0.5765626195394384,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 2020,
+            "doubled_concordant_pairs": 241160
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 104773,
+              "misses": 77036,
+              "cold_misses": 14529,
+              "hit_rate": 0.5762806021704096,
+              "h2d_rows": 62507,
+              "d2h_rows": 77036,
+              "h2d_bytes": 448050176,
+              "d2h_bytes": 552194048,
+              "traffic_bytes": 1000244224
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 101483,
+              "misses": 80326,
+              "cold_misses": 14529,
+              "hit_rate": 0.5581846883267605,
+              "h2d_rows": 65797,
+              "d2h_rows": 80326,
+              "h2d_bytes": 471632896,
+              "d2h_bytes": 575776768,
+              "traffic_bytes": 1047409664
+            }
+          }
+        },
+        "conditional_lookup": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9853622623697025
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.84529705069919
+            }
+          },
+          "matched": {
+            "concordance": 0.5037105041695357,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 25134,
+            "doubled_concordant_pairs": 210688
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 105399,
+              "misses": 76410,
+              "cold_misses": 14529,
+              "hit_rate": 0.5797237760506906,
+              "h2d_rows": 61881,
+              "d2h_rows": 76410,
+              "h2d_bytes": 443563008,
+              "d2h_bytes": 547706880,
+              "traffic_bytes": 991269888
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 102199,
+              "misses": 79610,
+              "cold_misses": 14529,
+              "hit_rate": 0.562122887205804,
+              "h2d_rows": 65081,
+              "d2h_rows": 79610,
+              "h2d_bytes": 466500608,
+              "d2h_bytes": 570644480,
+              "traffic_bytes": 1037145088
+            }
+          }
+        },
+        "history_prior": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9870215909231971
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8587041977199116
+            }
+          },
+          "matched": {
+            "concordance": 0.611365331650218,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 1577,
+            "doubled_concordant_pairs": 255717
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 107076,
+              "misses": 74733,
+              "cold_misses": 14529,
+              "hit_rate": 0.588947741860964,
+              "h2d_rows": 60204,
+              "d2h_rows": 74733,
+              "h2d_bytes": 431542272,
+              "d2h_bytes": 535686144,
+              "traffic_bytes": 967228416
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 103601,
+              "misses": 78208,
+              "cold_misses": 14529,
+              "hit_rate": 0.5698342766309699,
+              "h2d_rows": 63679,
+              "d2h_rows": 78208,
+              "h2d_bytes": 456451072,
+              "d2h_bytes": 560594944,
+              "traffic_bytes": 1017046016
+            }
+          }
+        },
+        "return_prior_model": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9870797633361866
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8592762877860596
+            }
+          },
+          "matched": {
+            "concordance": 0.6110067133348634,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 477,
+            "doubled_concordant_pairs": 255567
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 107125,
+              "misses": 74684,
+              "cold_misses": 14529,
+              "hit_rate": 0.5892172554714014,
+              "h2d_rows": 60155,
+              "d2h_rows": 74684,
+              "h2d_bytes": 431191040,
+              "d2h_bytes": 535334912,
+              "traffic_bytes": 966525952
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 103617,
+              "misses": 78192,
+              "cold_misses": 14529,
+              "hit_rate": 0.5699222810751943,
+              "h2d_rows": 63663,
+              "d2h_rows": 78192,
+              "h2d_bytes": 456336384,
+              "d2h_bytes": 560480256,
+              "traffic_bytes": 1016816640
+            }
+          }
+        },
+        "text_context_model": {
+          "ap": {
+            "all": {
+              "observations": 181809,
+              "positives": 152578,
+              "prevalence": 0.8392213806797243,
+              "average_precision": 0.9870893037497471
+            },
+            "rare_1_10": {
+              "observations": 62806,
+              "positives": 37079,
+              "prevalence": 0.5903735311912874,
+              "average_precision": 0.8594685063823373
+            }
+          },
+          "matched": {
+            "concordance": 0.6112194935353071,
+            "pairs": 209136,
+            "groups_with_pairs": 4714,
+            "observations_in_groups_with_pairs": 46501,
+            "tied_pairs": 18,
+            "doubled_concordant_pairs": 255656
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 107112,
+              "misses": 74697,
+              "cold_misses": 14529,
+              "hit_rate": 0.5891457518604689,
+              "h2d_rows": 60168,
+              "d2h_rows": 74697,
+              "h2d_bytes": 431284224,
+              "d2h_bytes": 535428096,
+              "traffic_bytes": 966712320
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 181809,
+              "hits": 103591,
+              "misses": 78218,
+              "cold_misses": 14529,
+              "hit_rate": 0.5697792738533296,
+              "h2d_rows": 63689,
+              "d2h_rows": 78218,
+              "h2d_bytes": 456522752,
+              "d2h_bytes": 560666624,
+              "traffic_bytes": 1017189376
+            }
+          }
+        }
+      },
+      "cpu_scoring": {
+        "history_prior": {
+          "median_ms_per_batch": 0.12620899997273227,
+          "p95_ms_per_batch": 0.19787714973062967
+        },
+        "return_prior_model": {
+          "median_ms_per_batch": 0.12448099914763588,
+          "p95_ms_per_batch": 0.18932554976345273
+        },
+        "text_context_model": {
+          "median_ms_per_batch": 0.12915900060761487,
+          "p95_ms_per_batch": 0.18884414994317916
+        }
+      },
+      "extra_context_ms_per_batch_offline": 0.13862520582934304
+    },
+    {
+      "name": "transfer_533500",
+      "parquet_sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+      "source_nonempty_rows_half_open": [
+        533500,
+        541500
+      ],
+      "source_tokens": 804301,
+      "source_tokens_used_half_open": [
+        0,
+        664576
+      ],
+      "source_tokens_sha256": "1dc30da81f655f267c232e1fd222b0c385ebf7a6cff775eb40e4c30bd6903498",
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+      "local_token_count": 664576,
+      "scored_batches_half_open": [
+        99,
+        549
+      ],
+      "future_label_batches": 100,
+      "tokens_sha256": "e7e22251f43e88dde2c227a0c608098312f6853e9464cef99770c1a387dc35fb",
+      "headings_sha256": "6dac62b67c7a942c2fe959dd5488bff56c25755e6c974515e1bdeff506351c88",
+      "metrics": {
+        "local_frequency": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9789019359011548
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.7744563840311487
+            }
+          },
+          "matched": {
+            "concordance": 0.5147694790225911,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 1995,
+            "doubled_concordant_pairs": 223307
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 100157,
+              "misses": 79528,
+              "cold_misses": 14207,
+              "hit_rate": 0.5574032334362913,
+              "h2d_rows": 65321,
+              "d2h_rows": 79528,
+              "h2d_bytes": 468220928,
+              "d2h_bytes": 570056704,
+              "traffic_bytes": 1038277632
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 96902,
+              "misses": 82783,
+              "cold_misses": 14207,
+              "hit_rate": 0.539288198792331,
+              "h2d_rows": 68576,
+              "d2h_rows": 82783,
+              "h2d_bytes": 491552768,
+              "d2h_bytes": 593388544,
+              "traffic_bytes": 1084941312
+            }
+          }
+        },
+        "static_prior": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9842184910752647
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8347865622353166
+            }
+          },
+          "matched": {
+            "concordance": 0.5,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 216900,
+            "doubled_concordant_pairs": 216900
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 103942,
+              "misses": 75743,
+              "cold_misses": 14207,
+              "hit_rate": 0.578467874335643,
+              "h2d_rows": 61536,
+              "d2h_rows": 75743,
+              "h2d_bytes": 441090048,
+              "d2h_bytes": 542925824,
+              "traffic_bytes": 984015872
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 100782,
+              "misses": 78903,
+              "cold_misses": 14207,
+              "hit_rate": 0.5608815426997246,
+              "h2d_rows": 64696,
+              "d2h_rows": 78903,
+              "h2d_bytes": 463740928,
+              "d2h_bytes": 565576704,
+              "traffic_bytes": 1029317632
+            }
+          }
+        },
+        "prior_plus_local": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.982695830506432
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8122504587964057
+            }
+          },
+          "matched": {
+            "concordance": 0.5091286307053942,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 1948,
+            "doubled_concordant_pairs": 220860
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 103677,
+              "misses": 76008,
+              "cold_misses": 14207,
+              "hit_rate": 0.5769930712079473,
+              "h2d_rows": 61801,
+              "d2h_rows": 76008,
+              "h2d_bytes": 442989568,
+              "d2h_bytes": 544825344,
+              "traffic_bytes": 987814912
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 100528,
+              "misses": 79157,
+              "cold_misses": 14207,
+              "hit_rate": 0.5594679578150652,
+              "h2d_rows": 64950,
+              "d2h_rows": 79157,
+              "h2d_bytes": 465561600,
+              "d2h_bytes": 567397376,
+              "traffic_bytes": 1032958976
+            }
+          }
+        },
+        "previous_blend": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9848918758817672
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8347805418786666
+            }
+          },
+          "matched": {
+            "concordance": 0.5911364684186261,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 2109,
+            "doubled_concordant_pairs": 256435
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 103587,
+              "misses": 76098,
+              "cold_misses": 14207,
+              "hit_rate": 0.5764921946740128,
+              "h2d_rows": 61891,
+              "d2h_rows": 76098,
+              "h2d_bytes": 443634688,
+              "d2h_bytes": 545470464,
+              "traffic_bytes": 989105152
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 100393,
+              "misses": 79292,
+              "cold_misses": 14207,
+              "hit_rate": 0.5587166430141637,
+              "h2d_rows": 65085,
+              "d2h_rows": 79292,
+              "h2d_bytes": 466529280,
+              "d2h_bytes": 568365056,
+              "traffic_bytes": 1034894336
+            }
+          }
+        },
+        "conditional_lookup": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9842700465522934
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8347216051710878
+            }
+          },
+          "matched": {
+            "concordance": 0.5059105578607653,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 28220,
+            "doubled_concordant_pairs": 219464
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 103809,
+              "misses": 75876,
+              "cold_misses": 14207,
+              "hit_rate": 0.5777276901243843,
+              "h2d_rows": 61669,
+              "d2h_rows": 75876,
+              "h2d_bytes": 442043392,
+              "d2h_bytes": 543879168,
+              "traffic_bytes": 985922560
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 100673,
+              "misses": 79012,
+              "cold_misses": 14207,
+              "hit_rate": 0.5602749255641818,
+              "h2d_rows": 64805,
+              "d2h_rows": 79012,
+              "h2d_bytes": 464522240,
+              "d2h_bytes": 566358016,
+              "traffic_bytes": 1030880256
+            }
+          }
+        },
+        "history_prior": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9861880342928719
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8497366493297317
+            }
+          },
+          "matched": {
+            "concordance": 0.614124020285846,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 1625,
+            "doubled_concordant_pairs": 266407
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 105509,
+              "misses": 74176,
+              "cold_misses": 14207,
+              "hit_rate": 0.5871886913209228,
+              "h2d_rows": 59969,
+              "d2h_rows": 74176,
+              "h2d_bytes": 429857792,
+              "d2h_bytes": 531693568,
+              "traffic_bytes": 961551360
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 102061,
+              "misses": 77624,
+              "cold_misses": 14207,
+              "hit_rate": 0.5679995547764143,
+              "h2d_rows": 63417,
+              "d2h_rows": 77624,
+              "h2d_bytes": 454573056,
+              "d2h_bytes": 556408832,
+              "traffic_bytes": 1010981888
+            }
+          }
+        },
+        "return_prior_model": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9862211927846531
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.85007630928157
+            }
+          },
+          "matched": {
+            "concordance": 0.6128423236514523,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 557,
+            "doubled_concordant_pairs": 265851
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 105612,
+              "misses": 74073,
+              "cold_misses": 14207,
+              "hit_rate": 0.5877619166875365,
+              "h2d_rows": 59866,
+              "d2h_rows": 74073,
+              "h2d_bytes": 429119488,
+              "d2h_bytes": 530955264,
+              "traffic_bytes": 960074752
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 102101,
+              "misses": 77584,
+              "cold_misses": 14207,
+              "hit_rate": 0.568222166569274,
+              "h2d_rows": 63377,
+              "d2h_rows": 77584,
+              "h2d_bytes": 454286336,
+              "d2h_bytes": 556122112,
+              "traffic_bytes": 1010408448
+            }
+          }
+        },
+        "text_context_model": {
+          "ap": {
+            "all": {
+              "observations": 179685,
+              "positives": 150086,
+              "prevalence": 0.8352728385786237,
+              "average_precision": 0.9862259397954688
+            },
+            "rare_1_10": {
+              "observations": 62579,
+              "positives": 36533,
+              "prevalence": 0.5837900893270905,
+              "average_precision": 0.8501874017691573
+            }
+          },
+          "matched": {
+            "concordance": 0.6138197325956662,
+            "pairs": 216900,
+            "groups_with_pairs": 4807,
+            "observations_in_groups_with_pairs": 46904,
+            "tied_pairs": 57,
+            "doubled_concordant_pairs": 266275
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 105500,
+              "misses": 74185,
+              "cold_misses": 14207,
+              "hit_rate": 0.5871386036675292,
+              "h2d_rows": 59978,
+              "d2h_rows": 74185,
+              "h2d_bytes": 429922304,
+              "d2h_bytes": 531758080,
+              "traffic_bytes": 961680384
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 179685,
+              "hits": 102070,
+              "misses": 77615,
+              "cold_misses": 14207,
+              "hit_rate": 0.5680496424298077,
+              "h2d_rows": 63408,
+              "d2h_rows": 77615,
+              "h2d_bytes": 454508544,
+              "d2h_bytes": 556344320,
+              "traffic_bytes": 1010852864
+            }
+          }
+        }
+      },
+      "cpu_scoring": {
+        "history_prior": {
+          "median_ms_per_batch": 0.1218210009028553,
+          "p95_ms_per_batch": 0.21371120046751452
+        },
+        "return_prior_model": {
+          "median_ms_per_batch": 0.14099699910730124,
+          "p95_ms_per_batch": 0.22376804990926757
+        },
+        "text_context_model": {
+          "median_ms_per_batch": 0.15169699963735184,
+          "p95_ms_per_batch": 0.23082595025698538
+        }
+      },
+      "extra_context_ms_per_batch_offline": 0.1291704772330014
+    },
+    {
+      "name": "transfer_542000",
+      "parquet_sha256": "ba090ac30dbf5461e8dcbdd1a1b8e6f3cf9c2c756d64f0c1220450acd514f720",
+      "source_nonempty_rows_half_open": [
+        542000,
+        550000
+      ],
+      "source_tokens": 885029,
+      "source_tokens_used_half_open": [
+        0,
+        664576
+      ],
+      "source_tokens_sha256": "5e6a08909217b7b93c88c304191c4f7d14e13913e1d697d182bbc1c749d66989",
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+      "local_token_count": 664576,
+      "scored_batches_half_open": [
+        99,
+        549
+      ],
+      "future_label_batches": 100,
+      "tokens_sha256": "2982aca125a8d96d37832eb29d0d9370d5c7795165bac30b86890da45a565e45",
+      "headings_sha256": "924f318ed73c67f96af97d78f53d025e909d67c80e3378d894ec15c91662463c",
+      "metrics": {
+        "local_frequency": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9797352480606153
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.7849011904956781
+            }
+          },
+          "matched": {
+            "concordance": 0.5106281652186033,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 2143,
+            "doubled_concordant_pairs": 219805
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 102561,
+              "misses": 81084,
+              "cold_misses": 14590,
+              "hit_rate": 0.5584742301723434,
+              "h2d_rows": 66494,
+              "d2h_rows": 81084,
+              "h2d_bytes": 476628992,
+              "d2h_bytes": 581210112,
+              "traffic_bytes": 1057839104
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 99073,
+              "misses": 84572,
+              "cold_misses": 14590,
+              "hit_rate": 0.5394810640093659,
+              "h2d_rows": 69982,
+              "d2h_rows": 84572,
+              "h2d_bytes": 501630976,
+              "d2h_bytes": 606212096,
+              "traffic_bytes": 1107843072
+            }
+          }
+        },
+        "static_prior": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9851047082094915
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8421584672488829
+            }
+          },
+          "matched": {
+            "concordance": 0.5,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 215230,
+            "doubled_concordant_pairs": 215230
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 106876,
+              "misses": 76769,
+              "cold_misses": 14590,
+              "hit_rate": 0.5819706498951782,
+              "h2d_rows": 62179,
+              "d2h_rows": 76769,
+              "h2d_bytes": 445699072,
+              "d2h_bytes": 550280192,
+              "traffic_bytes": 995979264
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 103681,
+              "misses": 79964,
+              "cold_misses": 14590,
+              "hit_rate": 0.5645729532521986,
+              "h2d_rows": 65374,
+              "d2h_rows": 79964,
+              "h2d_bytes": 468600832,
+              "d2h_bytes": 573181952,
+              "traffic_bytes": 1041782784
+            }
+          }
+        },
+        "prior_plus_local": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9835208349034515
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8213187398487629
+            }
+          },
+          "matched": {
+            "concordance": 0.5058704641546253,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 2071,
+            "doubled_concordant_pairs": 217757
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 106425,
+              "misses": 77220,
+              "cold_misses": 14590,
+              "hit_rate": 0.5795148247978437,
+              "h2d_rows": 62630,
+              "d2h_rows": 77220,
+              "h2d_bytes": 448931840,
+              "d2h_bytes": 553512960,
+              "traffic_bytes": 1002444800
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 103144,
+              "misses": 80501,
+              "cold_misses": 14590,
+              "hit_rate": 0.5616488333469466,
+              "h2d_rows": 65911,
+              "d2h_rows": 80501,
+              "h2d_bytes": 472450048,
+              "d2h_bytes": 577031168,
+              "traffic_bytes": 1049481216
+            }
+          }
+        },
+        "previous_blend": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9857851230017471
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8435491717519543
+            }
+          },
+          "matched": {
+            "concordance": 0.5933071597825582,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 2117,
+            "doubled_concordant_pairs": 255395
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 106536,
+              "misses": 77109,
+              "cold_misses": 14590,
+              "hit_rate": 0.580119251817365,
+              "h2d_rows": 62519,
+              "d2h_rows": 77109,
+              "h2d_bytes": 448136192,
+              "d2h_bytes": 552717312,
+              "traffic_bytes": 1000853504
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 103124,
+              "misses": 80521,
+              "cold_misses": 14590,
+              "hit_rate": 0.5615399275776635,
+              "h2d_rows": 65931,
+              "d2h_rows": 80521,
+              "h2d_bytes": 472593408,
+              "d2h_bytes": 577174528,
+              "traffic_bytes": 1049767936
+            }
+          }
+        },
+        "conditional_lookup": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.985147253720619
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8418984769475077
+            }
+          },
+          "matched": {
+            "concordance": 0.5057310783812665,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 26869,
+            "doubled_concordant_pairs": 217697
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 106711,
+              "misses": 76934,
+              "cold_misses": 14590,
+              "hit_rate": 0.5810721772985924,
+              "h2d_rows": 62344,
+              "d2h_rows": 76934,
+              "h2d_bytes": 446881792,
+              "d2h_bytes": 551462912,
+              "traffic_bytes": 998344704
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 103382,
+              "misses": 80263,
+              "cold_misses": 14590,
+              "hit_rate": 0.5629448120014158,
+              "h2d_rows": 65673,
+              "d2h_rows": 80263,
+              "h2d_bytes": 470744064,
+              "d2h_bytes": 575325184,
+              "traffic_bytes": 1046069248
+            }
+          }
+        },
+        "history_prior": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.986950948408579
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8570928210252411
+            }
+          },
+          "matched": {
+            "concordance": 0.6193630070157506,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 1573,
+            "doubled_concordant_pairs": 266611
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 108322,
+              "misses": 75323,
+              "cold_misses": 14590,
+              "hit_rate": 0.5898445370143484,
+              "h2d_rows": 60733,
+              "d2h_rows": 75323,
+              "h2d_bytes": 435334144,
+              "d2h_bytes": 539915264,
+              "traffic_bytes": 975249408
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 104956,
+              "misses": 78689,
+              "cold_misses": 14590,
+              "hit_rate": 0.5715156960439979,
+              "h2d_rows": 64099,
+              "d2h_rows": 78689,
+              "h2d_bytes": 459461632,
+              "d2h_bytes": 564042752,
+              "traffic_bytes": 1023504384
+            }
+          }
+        },
+        "return_prior_model": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9869801927897468
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.857369675630457
+            }
+          },
+          "matched": {
+            "concordance": 0.6174394833434,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 481,
+            "doubled_concordant_pairs": 265783
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 108363,
+              "misses": 75282,
+              "cold_misses": 14590,
+              "hit_rate": 0.5900677938413788,
+              "h2d_rows": 60692,
+              "d2h_rows": 75282,
+              "h2d_bytes": 435040256,
+              "d2h_bytes": 539621376,
+              "traffic_bytes": 974661632
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 104911,
+              "misses": 78734,
+              "cold_misses": 14590,
+              "hit_rate": 0.571270658063111,
+              "h2d_rows": 64144,
+              "d2h_rows": 78734,
+              "h2d_bytes": 459784192,
+              "d2h_bytes": 564365312,
+              "traffic_bytes": 1024149504
+            }
+          }
+        },
+        "text_context_model": {
+          "ap": {
+            "all": {
+              "observations": 183645,
+              "positives": 154185,
+              "prevalence": 0.8395818018459528,
+              "average_precision": 0.9869898136150133
+            },
+            "rare_1_10": {
+              "observations": 62926,
+              "positives": 37135,
+              "prevalence": 0.5901376219686616,
+              "average_precision": 0.8576508802529752
+            }
+          },
+          "matched": {
+            "concordance": 0.6188496027505459,
+            "pairs": 215230,
+            "groups_with_pairs": 4654,
+            "observations_in_groups_with_pairs": 46662,
+            "tied_pairs": 42,
+            "doubled_concordant_pairs": 266390
+          },
+          "cache": {
+            "2048": {
+              "capacity_rows": 2048,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 14680064,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 108313,
+              "misses": 75332,
+              "cold_misses": 14590,
+              "hit_rate": 0.5897955294181709,
+              "h2d_rows": 60742,
+              "d2h_rows": 75332,
+              "h2d_bytes": 435398656,
+              "d2h_bytes": 539979776,
+              "traffic_bytes": 975378432
+            },
+            "1843": {
+              "capacity_rows": 1843,
+              "row_bytes": 7168,
+              "persistent_budget_bytes": 13210624,
+              "warmup_batches": 99,
+              "measured_batches": 450,
+              "first_measured_batch": 99,
+              "stop_batch_exclusive": 549,
+              "requests": 183645,
+              "hits": 104787,
+              "misses": 78858,
+              "cold_misses": 14590,
+              "hit_rate": 0.5705954422935555,
+              "h2d_rows": 64268,
+              "d2h_rows": 78858,
+              "h2d_bytes": 460673024,
+              "d2h_bytes": 565254144,
+              "traffic_bytes": 1025927168
+            }
+          }
+        }
+      },
+      "cpu_scoring": {
+        "history_prior": {
+          "median_ms_per_batch": 0.12821299878851278,
+          "p95_ms_per_batch": 0.21012654942751394
+        },
+        "return_prior_model": {
+          "median_ms_per_batch": 0.13353299982554745,
+          "p95_ms_per_batch": 0.21602954930131088
+        },
+        "text_context_model": {
+          "median_ms_per_batch": 0.1376255004288396,
+          "p95_ms_per_batch": 0.21863459905944177
+        }
+      },
+      "extra_context_ms_per_batch_offline": 0.13648725865498476
+    }
+  ],
+  "paired_macro_ap": {
+    "history_prior_minus_static_prior": {
+      "delta_macro_ap": 0.0018497528212850038,
+      "percentile_95": [
+        0.0017267367659074533,
+        0.001955689436241222
+      ],
+      "episodes": [
+        {
+          "delta_ap": 0.00173347504716026,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.001969543217607228,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.0018462401990875232,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        }
+      ],
+      "repeats": 499,
+      "valid_repeats": 499,
+      "seed": 42,
+      "min_block_width_batches": 100
+    },
+    "history_prior_minus_previous_blend": {
+      "delta_macro_ap": 0.0013150680820335954,
+      "percentile_95": [
+        0.001051930732222552,
+        0.0016272578824274725
+      ],
+      "episodes": [
+        {
+          "delta_ap": 0.001483220428164178,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.001296158411104753,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.0011658254068318552,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        }
+      ],
+      "repeats": 499,
+      "valid_repeats": 499,
+      "seed": 42,
+      "min_block_width_batches": 100
+    },
+    "return_prior_model_minus_history_prior": {
+      "delta_macro_ap": 4.0191761979520756e-05,
+      "percentile_95": [
+        3.157737528979668e-05,
+        4.772457455090954e-05
+      ],
+      "episodes": [
+        {
+          "delta_ap": 5.8172412989554445e-05,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 3.315849178120445e-05,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 2.9244381167803368e-05,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        }
+      ],
+      "repeats": 499,
+      "valid_repeats": 499,
+      "seed": 42,
+      "min_block_width_batches": 100
+    },
+    "text_context_model_minus_return_prior_model": {
+      "delta_macro_ap": 7.969416547533767e-06,
+      "percentile_95": [
+        1.9656642084031624e-07,
+        1.6723201122202198e-05
+      ],
+      "episodes": [
+        {
+          "delta_ap": 9.540413560493732e-06,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 4.747010815653319e-06,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 9.620825266454247e-06,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        }
+      ],
+      "repeats": 499,
+      "valid_repeats": 499,
+      "seed": 42,
+      "min_block_width_batches": 100
+    },
+    "text_context_model_minus_static_prior": {
+      "delta_macro_ap": 0.0018979139998120582,
+      "percentile_95": [
+        0.0017827828537782123,
+        0.001999248717026325
+      ],
+      "episodes": [
+        {
+          "delta_ap": 0.0018011878737103082,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.002007448720204086,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        },
+        {
+          "delta_ap": 0.0018851054055217809,
+          "block_widths_batches": [
+            113,
+            113,
+            112,
+            112
+          ]
+        }
+      ],
+      "repeats": 499,
+      "valid_repeats": 499,
+      "seed": 42,
+      "min_block_width_batches": 100
+    }
+  }
+}
